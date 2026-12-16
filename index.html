@@ -301,6 +301,160 @@ footer {
     transparent 75%
   );
 }
+/* FINAL BLACK & YELLOW THEME OVERRIDE */
+
+:root {
+  --bg: #111111;
+  --panel: #202020;
+  --alt: #181818;
+  --line: #404040;
+  --accent: #FFCD11;
+  --text: #FFFFFF;
+  --muted: #C4C4C4;
+}
+
+html,
+body {
+  background-color: #111111 !important;
+  color: #FFFFFF !important;
+}
+
+.top {
+  background: rgba(17, 17, 17, 0.97) !important;
+  border-bottom-color: #404040 !important;
+}
+
+.hero {
+  background: linear-gradient(
+    135deg,
+    #111111,
+    #202020,
+    #151515
+  ) !important;
+}
+
+main section {
+  background: transparent !important;
+}
+
+.brand,
+.eyebrow,
+.meta,
+.detail,
+.hero h1 span {
+  color: #FFCD11 !important;
+}
+
+h1,
+h2,
+h3,
+.links a {
+  color: #FFFFFF !important;
+}
+
+.muted,
+.note,
+.card p {
+  color: #C4C4C4 !important;
+}
+
+.card {
+  background: rgba(32, 32, 32, 0.96) !important;
+  border-color: #404040 !important;
+}
+
+.card:hover {
+  border-color: #FFCD11 !important;
+}
+
+.button.primary {
+  background: #FFCD11 !important;
+  color: #111111 !important;
+  border-color: #FFCD11 !important;
+}
+
+.button:not(.primary) {
+  background: #242424 !important;
+  color: #FFFFFF !important;
+  border-color: #555555 !important;
+}
+
+.filter {
+  background: #242424 !important;
+  color: #FFFFFF !important;
+  border-color: #444444 !important;
+}
+
+.filter[aria-pressed="true"],
+.filter:hover {
+  background: #FFCD11 !important;
+  color: #111111 !important;
+}
+
+.tag {
+  background: #39320F !important;
+  color: #FFCD11 !important;
+}
+
+.skill {
+  background: #242424 !important;
+  color: #FFFFFF !important;
+  border-color: #444444 !important;
+}
+
+.portrait-shell {
+  background: #202020 !important;
+  border-color: #FFCD11 !important;
+}
+
+.portrait-caption {
+  color: #FFCD11 !important;
+}
+
+dialog {
+  background: #202020 !important;
+  color: #FFFFFF !important;
+  border-color: #FFCD11 !important;
+}
+
+dialog p {
+  color: #C4C4C4 !important;
+}
+
+.close {
+  color: #FFFFFF !important;
+}
+
+footer {
+  background: #111111 !important;
+  color: #C4C4C4 !important;
+  border-top-color: #404040 !important;
+}
+
+.cursor-ambient {
+  background: radial-gradient(
+    460px circle at
+    var(--mouse-x, 50%)
+    var(--mouse-y, 30%),
+    rgba(255, 205, 17, 0.18),
+    transparent 75%
+  ) !important;
+}
+
+/* OLD GEOMETRIC ELEMENTS */
+
+.particle-grid {
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 205, 17, 0.6) 1.2px,
+    transparent 1.8px
+  ) !important;
+}
+
+.wireframe-sphere,
+.ring {
+  border-color: rgba(255, 205, 17, 0.45) !important;
+}
 </style></head><body>
 <div class="interactive-background" aria-hidden="true">
   <div class="particle-grid"></div>
