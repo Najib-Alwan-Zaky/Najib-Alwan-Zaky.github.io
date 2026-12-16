@@ -68,7 +68,7 @@
         const p = points[r][c];
         if (c + 1 < cols) {
           const q = points[r][c + 1];
-          ctx.strokeStyle = `rgba(14,119,176,${Math.min(p.alpha, q.alpha) * 0.32})`;
+          ctx.strokeStyle = `rgba(255,205,17,${Math.min(p.alpha, q.alpha) * 0.32})`;
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
         }
         if (r + 1 < rows) {
@@ -76,7 +76,7 @@
           ctx.strokeStyle = `rgba(14,119,176,${Math.min(p.alpha, q.alpha) * 0.28})`;
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
         }
-        ctx.fillStyle = `rgba(3,111,181,${p.alpha})`;
+        ctx.fillStyle = `rgba(255,205,17,${p.alpha})`;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2); ctx.fill();
       }
     }
