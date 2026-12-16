@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Najib Alwan Zaky - Engineering Portfolio">
+  <meta name="theme-color" content="#080d18">
+
+  <title>Najib Alwan Zaky | Engineering Portfolio</title>
+
+  <style>
+    :root {
+      --bg: #080d18;
+      --surface: #111c30;
+      --surface-alt: #0c1423;
+      --border: #263247;
+      --primary: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: min(1100px, 88%);
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 13, 24, 0.97);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-content {
+      min-height: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      color: var(--primary);
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-label {
+      display: block;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .section-title {
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.2;
+      margin-bottom: 25px;
+    }
+
+    .section-description {
+      max-width: 750px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      background: rgba(56, 189, 248, 0.08);
+      border-radius: 50%;
+      filter: blur(80px);
+      right: 5%;
+      top: 20%;
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 86px);
+      line-height: 1.1;
+      letter-spacing: -2px;
+      margin: 20px 0 30px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(17px, 2vw, 21px);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero-description {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 680px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 35px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* ABOUT */
+
+    .about,
+    .experience {
+      background: var(--surface-alt);
+    }
+
+    .about p {
+      color: var(--muted);
+      max-width: 800px;
+      margin-bottom: 18px;
+    }
+
+    /* PROJECT FILTER */
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 35px;
+    }
+
+    .filter-btn {
+      padding: 10px 20px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      font-size: 13px;
+      transition: 0.3s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--primary);
+      color: var(--bg);
+      border-color: var(--primary);
+    }
+
+    /* CARDS */
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 280px), 1fr)
+      );
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: var(--surface);
+      padding: 32px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--primary);
+    }
+
+    .card-number {
+      display: block;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 21px;
+      line-height: 1.4;
+      margin-bottom: 15px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .card[hidden] {
+      display: none;
+    }
+
+    /* SKILLS */
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 35px;
+    }
+
+    .skill {
+      padding: 10px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact .section-description {
+      margin: auto;
+    }
+
+    .contact .hero-buttons {
+      justify-content: center;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 30px 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* SCROLL ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s, transform 0.7s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+    /* RESPONSIVE */
+
+    @media (max-width: 768px) {
+      .nav-content {
+        flex-direction: column;
+        padding: 18px 0;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 12px 18px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      section {
+        padding: 70px 0;
+      }
+
+      .hero {
+        min-height: 75vh;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .card {
+        padding: 25px;
+      }
+
+      html {
+        scroll-padding-top: 160px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .btn,
+      .card {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <header class="navbar">
+    <nav class="container nav-content" aria-label="Main navigation">
+      <a href="#home" class="logo">NAZ.</a>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Expertise</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HOME -->
+
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+
+          <span class="section-label">
+            Engineering &amp; Manufacturing
+          </span>
+
+          <h1>
+            Najib Alwan <span>Zaky.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Welding &amp; Fabrication Engineering Technology
+            | Manufacturing Engineering | Engineering Design
+          </p>
+
+          <p class="hero-description">
+            Turning engineering ideas into practical manufacturing
+            solutions through innovation, technical design,
+            and continuous improvement.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">
+              Explore My Work ↗
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+              Let's Connect →
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="about" id="about">
+      <div class="container reveal">
+
+        <span class="section-label">01 / About</span>
+
+        <h2 class="section-title">
+          Engineering ideas into real-world solutions.
+        </h2>
+
+        <p>
+          I'm Najib Alwan Zaky, a Welding and Fabrication
+          Engineering Technology student at Politeknik Negeri Batam.
+        </p>
+
+        <p>
+          My engineering interests include manufacturing processes,
+          engineering design, welding and fabrication,
+          and continuous improvement.
+        </p>
+
+        <p>
+          Through internship experience, I have been involved
+          in engineering support activities, manufacturing
+          improvement projects, 3D modeling, and digital
+          documentation solutions.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section id="projects">
+      <div class="container">
+
+        <div class="reveal">
+          <span class="section-label">02 / Projects</span>
+
+          <h2 class="section-title">
+            Selected Engineering Projects
+          </h2>
+
+          <p class="section-description">
+            A selection of projects involving engineering design,
+            manufacturing improvement, and digital solutions.
+          </p>
+        </div>
+
+        <div class="filter-buttons" role="group" aria-label="Filter projects">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">
+            All Projects
+          </button>
+
+          <button type="button" class="filter-btn" data-filter="design" aria-pressed="false">
+            Engineering Design
+          </button>
+
+          <button type="button" class="filter-btn" data-filter="digital" aria-pressed="false">
+            Digital Solutions
+          </button>
+
+          <button type="button" class="filter-btn" data-filter="manufacturing" aria-pressed="false">
+            Manufacturing
+          </button>
+        </div>
+
+        <div class="cards">
+
+          <article class="card" data-category="design manufacturing">
+            <span class="card-number">PROJECT 01</span>
+
+            <h3>Production Line Model Diorama</h3>
+
+            <p>
+              Development of a 3D-printed manufacturing
+              facility layout model using Autodesk Inventor
+              and 3D printing technology.
+            </p>
+
+            <span class="card-tag">
+              3D Design &amp; Manufacturing
+            </span>
+          </article>
+
+          <article class="card" data-category="digital">
+            <span class="card-number">PROJECT 02</span>
+
+            <h3>Logistics 5S Documentation App</h3>
+
+            <p>
+              Development of a digital documentation
+              application using Microsoft Power Apps
+              and SharePoint.
+            </p>
+
+            <span class="card-tag">
+              Digital Transformation
+            </span>
+          </article>
+
+          <article class="card" data-category="design">
+            <span class="card-number">PROJECT 03</span>
+
+            <h3>Material Handling Trolley Redesign</h3>
+
+            <p>
+              Engineering design improvements for
+              material handling equipment supporting
+              manufacturing and logistics operations.
+            </p>
+
+            <span class="card-tag">
+              Engineering Design
+            </span>
+          </article>
+
+          <article class="card" data-category="design manufacturing">
+            <span class="card-number">PROJECT 04</span>
+
+            <h3>Hose Hanger Design</h3>
+
+            <p>
+              Design of hose storage solutions
+              supporting workplace organization
+              and manufacturing operations.
+            </p>
+
+            <span class="card-tag">
+              Manufacturing Improvement
+            </span>
+          </article>
+
+          <article class="card" data-category="manufacturing">
+            <span class="card-number">PROJECT 05</span>
+
+            <h3>Dimensional Part Validation</h3>
+
+            <p>
+              Engineering support activities involving
+              dimensional verification of manufactured parts.
+            </p>
+
+            <span class="card-tag">
+              Quality Engineering
+            </span>
+          </article>
+
+          <article class="card" data-category="manufacturing">
+            <span class="card-number">PROJECT 06</span>
+
+            <h3>Welding Defect Root Cause Analysis</h3>
+
+            <p>
+              Analysis of potential contributing factors
+              to welding defects, including joint design,
+              fit-up, welding procedures, and human factors.
+            </p>
+
+            <span class="card-tag">
+              Welding Engineering
+            </span>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+
+    <section class="experience" id="experience">
+      <div class="container reveal">
+
+        <span class="section-label">03 / Experience</span>
+
+        <h2 class="section-title">
+          Professional Experience
+        </h2>
+
+        <div class="cards">
+
+          <article class="card">
+            <span class="card-number">MANUFACTURING</span>
+
+            <h3>Caterpillar Inc.</h3>
+
+            <p>College Intern</p>
+            <p>Batam, Indonesia</p>
+
+            <p>
+              Engineering support, manufacturing
+              improvement, and digital solutions.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-number">MACHINING</span>
+
+            <h3>NOV PROVAB</h3>
+
+            <p>
+              Assistant CNC Cutting Machine Operator
+            </p>
+
+            <p>Internship Experience</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERTISE -->
+
+    <section id="skills">
+      <div class="container reveal">
+
+        <span class="section-label">04 / Expertise</span>
+
+        <h2 class="section-title">
+          Technical Skills &amp; Tools
+        </h2>
+
+        <p class="section-description">
+          Engineering tools and technical areas
+          used throughout academic and practical projects.
+        </p>
+
+        <div class="skills-list">
+          <span class="skill">Autodesk Inventor</span>
+          <span class="skill">3D Modeling</span>
+          <span class="skill">3D Printing</span>
+          <span class="skill">OrcaSlicer</span>
+          <span class="skill">Engineering Drawing</span>
+          <span class="skill">Welding &amp; Fabrication</span>
+          <span class="skill">Manufacturing Processes</span>
+          <span class="skill">Microsoft Power Apps</span>
+          <span class="skill">Microsoft SharePoint</span>
+          <span class="skill">Microsoft Excel</span>
+          <span class="skill">Continuous Improvement</span>
+          <span class="skill">Dimensional Inspection</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="contact" id="contact">
+      <div class="container reveal">
+
+        <span class="section-label">05 / Contact</span>
+
+        <h2 class="section-title">
+          Let's Connect.
+        </h2>
+
+        <p class="section-description">
+          Interested in engineering, manufacturing,
+          and continuous improvement?
+          Feel free to get in touch.
+        </p>
+
+        <div class="hero-buttons">
+          <a
+            href="mailto:najibalwanzaky@gmail.com"
+            class="btn btn-primary"
+          >
+            Contact Me ↗
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <p>
+      &copy; <span id="year">2026</span>
+      Najib Alwan Zaky. All Rights Reserved.
+    </p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      // Automatic copyright year
+      const year = document.getElementById("year");
+
+      if (year) {
+        year.textContent = new Date().getFullYear();
+      }
+
+      // Project category filtering
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const projectCards = document.querySelectorAll(
+        "#projects .card[data-category]"
+      );
+
+      filterButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          const selectedFilter = button.dataset.filter;
+
+          filterButtons.forEach(function (btn) {
+            btn.classList.remove("active");
+            btn.setAttribute("aria-pressed", "false");
+          });
+
+          button.classList.add("active");
+          button.setAttribute("aria-pressed", "true");
+
+          projectCards.forEach(function (card) {
+            const categories = card.dataset.category.split(" ");
+
+            const shouldShow =
+              selectedFilter === "all" ||
+              categories.includes(selectedFilter);
+
+            card.hidden = !shouldShow;
+          });
+        });
+      });
+
+      // Scroll reveal animation
+      const revealElements = document.querySelectorAll(".reveal");
+
+      if (
+        "IntersectionObserver" in window &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.1
+          }
+        );
+
+        revealElements.forEach(function (element) {
+          observer.observe(element);
+        });
+      } else {
+        revealElements.forEach(function (element) {
+          element.classList.add("visible");
+        });
+      }
+
+    });
+  </script>
+
+</body>
+</html>
