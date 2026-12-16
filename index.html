@@ -165,6 +165,142 @@ main,
 footer {
   z-index: 1;
 }
+/* CATERPILLAR INSPIRED THEME */
+
+:root {
+  --bg: #111111;
+  --panel: #1E1E1E;
+  --alt: #181818;
+  --line: #383838;
+  --accent: #FFCD11;
+  --text: #FFFFFF;
+  --muted: #B8B8B8;
+}
+
+body {
+  background: #111111;
+  color: #FFFFFF;
+}
+
+.top {
+  background: rgba(17, 17, 17, 0.96);
+  border-bottom: 1px solid #383838;
+}
+
+.brand,
+.eyebrow,
+.meta,
+.detail {
+  color: #FFCD11;
+}
+
+.hero {
+  background: linear-gradient(
+    135deg,
+    #111111,
+    #202020,
+    #171717
+  );
+}
+
+.hero h1 span {
+  color: #FFCD11;
+}
+
+main section {
+  background: transparent !important;
+}
+
+.card {
+  background: rgba(30, 30, 30, 0.94);
+  border: 1px solid #383838;
+}
+
+.card:hover {
+  border-color: #FFCD11;
+}
+
+.card p,
+.muted,
+.note {
+  color: #B8B8B8;
+}
+
+.button.primary {
+  background: #FFCD11;
+  color: #111111;
+  border-color: #FFCD11;
+}
+
+.button:not(.primary) {
+  background: #242424;
+  color: #FFFFFF;
+  border-color: #555555;
+}
+
+.filter {
+  background: #242424;
+  color: #FFFFFF;
+  border-color: #444444;
+}
+
+.filter[aria-pressed="true"],
+.filter:hover {
+  background: #FFCD11;
+  color: #111111;
+}
+
+.tag {
+  background: #3A3210;
+  color: #FFCD11;
+}
+
+.skill {
+  background: #242424;
+  border-color: #444444;
+}
+
+.portrait-shell {
+  background: #222222;
+  border-color: #FFCD11;
+}
+
+.portrait-caption {
+  color: #FFCD11;
+}
+
+dialog {
+  background: #202020;
+  color: #FFFFFF;
+  border-color: #FFCD11;
+}
+
+dialog p {
+  color: #B8B8B8;
+}
+
+.close {
+  color: #FFFFFF;
+}
+
+footer {
+  background: #111111;
+  color: #B8B8B8;
+  border-top: 1px solid #383838;
+}
+
+/* YELLOW CURSOR GLOW */
+
+.cursor-ambient {
+  background: radial-gradient(
+    460px circle at
+    var(--mouse-x, 50%)
+    var(--mouse-y, 30%),
+    rgba(255, 205, 17, 0.18),
+    rgba(255, 205, 17, 0.05) 48%,
+    transparent 75%
+  );
+}
 </style></head><body>
 <div class="interactive-background" aria-hidden="true">
   <div class="particle-grid"></div>
