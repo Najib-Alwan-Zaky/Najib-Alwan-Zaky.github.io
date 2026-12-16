@@ -36,8 +36,118 @@ header,main,footer{position:relative}header{z-index:20}main,footer{z-index:1}
 dialog{background:white;color:var(--text);border-color:#a5c8df;box-shadow:0 25px 80px #23435b40}dialog p{color:var(--muted)}.close{color:var(--text)}
 @media(max-width:760px){.hero-layout{grid-template-columns:1fr;gap:30px}.portrait-shell{max-width:290px;justify-self:center}.hero{padding-top:65px}.cursor-ambient{opacity:.5}}
 @media(prefers-reduced-motion:reduce){.portrait-shell{animation:none}.cursor-ambient{transition:none}}
+/* INTERACTIVE BACKGROUND */
+
+.interactive-background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle-grid {
+  position: absolute;
+  width: 160%;
+  height: 110%;
+  left: -30%;
+  top: 22%;
+
+  background-image: radial-gradient(
+    circle,
+    rgba(0, 125, 200, 0.6) 1.2px,
+    transparent 1.8px
+  );
+
+  background-size: 27px 27px;
+  transform-origin: center top;
+
+  transform:
+    perspective(600px)
+    rotateX(58deg)
+    translate3d(
+      var(--mouse-x, 0px),
+      var(--mouse-y, 0px),
+      0
+    );
+
+  transition: transform 0.16s ease-out;
+  opacity: 0.35;
+}
+
+.wireframe-sphere {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  top: 18%;
+  right: 14%;
+
+  border: 1px solid rgba(0, 125, 200, 0.3);
+  border-radius: 50%;
+  opacity: 0.5;
+
+  transform: translate3d(
+    var(--sphere-x, 0px),
+    var(--sphere-y, 0px),
+    0
+  );
+
+  transition: transform 0.18s ease-out;
+}
+
+.ring {
+  position: absolute;
+  inset: 8%;
+  border: 1px solid rgba(0, 125, 200, 0.5);
+  border-radius: 50%;
+  animation: rotateSphere 16s linear infinite;
+}
+
+.ring-1 {
+  transform: rotateY(65deg);
+}
+
+.ring-2 {
+  transform: rotateX(65deg);
+  animation-duration: 20s;
+}
+
+.ring-3 {
+  transform: rotate(45deg);
+  animation-duration: 24s;
+}
+
+@keyframes rotateSphere {
+  from {
+    rotate: 0deg;
+  }
+
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring {
+    animation: none;
+  }
+
+  .particle-grid,
+  .wireframe-sphere {
+    transition: none;
+  }
+}
+
 </style></head><body>
-<div class="cursor-ambient" aria-hidden="true"></div><header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="#home">NAZ.</a><div class="links"><a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#certifications">Certifications</a><a href="#organizations">Organizations</a><a href="#skills">Expertise</a><a href="#contact">Contact</a></div></nav></header>
+<div class="interactive-background" aria-hidden="true">
+  <div class="particle-grid"></div>
+
+  <div class="wireframe-sphere">
+    <div class="ring ring-1"></div>
+    <div class="ring ring-2"></div>
+    <div class="ring ring-3"></div>
+  </div>
+</div><div class="cursor-ambient" aria-hidden="true"></div><header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="#home">NAZ.</a><div class="links"><a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#certifications">Certifications</a><a href="#organizations">Organizations</a><a href="#skills">Expertise</a><a href="#contact">Contact</a></div></nav></header>
 <main><section class="hero" id="home"><div class="wrap hero-layout"><div class="hero-copy"><span class="eyebrow">Welding · Fabrication · Manufacturing</span><h1>Najib Alwan <span>Zaky.</span></h1><p class="lead">Turning engineering ideas into practical manufacturing solutions.</p><p class="muted" style="max-width:720px">Welding and Fabrication Engineering Technology student at Politeknik Negeri Batam with experience in engineering design, manufacturing support and digital documentation.</p><div class="actions"><a class="button primary" href="#projects">Explore Projects ↗</a><a class="button" href="https://www.linkedin.com/in/najibalwanzaky/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="button" href="#contact">Let's Connect →</a></div></div><div class="portrait-shell"><img src="profile.jpg" alt="Portrait photo provided for the portfolio" width="400" height="400"><div class="portrait-caption">Engineering · Manufacturing · Design</div></div></div></section>
 <section id="about"><div class="wrap"><span class="eyebrow">01 / About</span><h2>Engineering that works on the shop floor.</h2><p class="lead muted">I combine academic training in welding and fabrication with hands-on exposure to manufacturing operations, engineering design, 3D printing and practical process improvement.</p></div></section>
 <section id="education"><div class="wrap"><span class="eyebrow">02 / Education</span><h2>Education</h2><div class="grid"><article class="card"><span class="meta">2023 – Present</span><h3>Politeknik Negeri Batam</h3><p>D4 · Welding and Fabrication Engineering Technology</p></article><article class="card"><span class="meta">Graduated 2023</span><h3>SMK Negeri 5 Batam</h3><p>Machining Technology</p></article></div></div></section>
@@ -80,5 +190,41 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.matc
  let x=innerWidth*.5,y=innerHeight*.3,tx=x,ty=y,frame=0;
  const animate=()=>{x+=(tx-x)*.13;y+=(ty-y)*.13;ambient.style.setProperty('--mouse-x',x+'px');ambient.style.setProperty('--mouse-y',y+'px');if(Math.abs(tx-x)+Math.abs(ty-y)>0.8){frame=requestAnimationFrame(animate)}else{frame=0;}};
  document.addEventListener('pointermove',event=>{tx=event.clientX;ty=event.clientY;if(!frame)frame=requestAnimationFrame(animate);},{passive:true});
+}
+// INTERACTIVE MOUSE BACKGROUND
+
+if (
+  window.matchMedia("(pointer: fine)").matches &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+  const particleGrid = document.querySelector(".particle-grid");
+  const sphere = document.querySelector(".wireframe-sphere");
+
+  if (particleGrid && sphere) {
+    document.addEventListener("pointermove", function (event) {
+      const mouseX = event.clientX / window.innerWidth - 0.5;
+      const mouseY = event.clientY / window.innerHeight - 0.5;
+
+      particleGrid.style.setProperty(
+        "--mouse-x",
+        mouseX * 28 + "px"
+      );
+
+      particleGrid.style.setProperty(
+        "--mouse-y",
+        mouseY * 18 + "px"
+      );
+
+      sphere.style.setProperty(
+        "--sphere-x",
+        mouseX * -45 + "px"
+      );
+
+      sphere.style.setProperty(
+        "--sphere-y",
+        mouseY * -35 + "px"
+      );
+    }, { passive: true });
+  }
 }
 </script></body></html>
