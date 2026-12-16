@@ -138,6 +138,33 @@ dialog{background:white;color:var(--text);border-color:#a5c8df;box-shadow:0 25px
   }
 }
 
+/* GEOMETRIC BACKGROUND */
+
+#engineering-particle-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+main section {
+  background: transparent !important;
+}
+
+header,
+main,
+footer {
+  position: relative;
+}
+
+header {
+  z-index: 20;
+}
+
+main,
+footer {
+  z-index: 1;
+}
 </style></head><body>
 <div class="interactive-background" aria-hidden="true">
   <div class="particle-grid"></div>
@@ -227,4 +254,4 @@ if (
     }, { passive: true });
   }
 }
-</script></body></html>
+</script><script src="particle-background.js" defer></script></body></html>
