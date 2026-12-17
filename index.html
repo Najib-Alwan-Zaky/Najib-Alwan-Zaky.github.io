@@ -605,6 +605,139 @@ footer {
     transition: none;
   }
 }
+/* PROFESSIONAL EXPERIENCE CARDS */
+
+.experience-card {
+  position: relative;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.experience-card:hover {
+  transform: translateY(-5px);
+  border-color: #FFCD11;
+}
+
+.experience-detail-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 0;
+  background: transparent;
+  border: none;
+  color: #FFCD11;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.experience-detail-btn:hover {
+  color: #FFE066;
+  text-decoration: underline;
+}
+
+/* EXPERIENCE POPUP */
+
+.experience-dialog {
+  width: min(750px, 92vw);
+  max-height: 85vh;
+  padding: 35px;
+  background: #1B1B1B;
+  color: #FFFFFF;
+  border: 1px solid #FFCD11;
+  border-radius: 16px;
+  overflow-y: auto;
+  box-shadow: 0 25px 80px rgba(0,0,0,0.65);
+}
+
+.experience-dialog[open] {
+  animation: educationPopup 0.35s ease;
+}
+
+.experience-dialog::backdrop {
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(6px);
+}
+
+.experience-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 6px 12px;
+  background: #303030;
+  color: #FFFFFF;
+  border: 1px solid #555555;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.experience-close:hover {
+  background: #FFCD11;
+  color: #111111;
+}
+
+.experience-dialog h2 {
+  margin-top: 20px;
+  color: #FFFFFF;
+}
+
+.experience-dialog h3 {
+  margin-top: 28px;
+  margin-bottom: 12px;
+  color: #FFCD11;
+}
+
+.experience-dialog p,
+.experience-dialog li {
+  color: #C4C4C4;
+  line-height: 1.8;
+}
+
+.experience-role {
+  color: #FFCD11 !important;
+  font-weight: 600;
+}
+
+.experience-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.experience-skill {
+  padding: 8px 14px;
+  background: #303030;
+  border: 1px solid #555555;
+  border-radius: 20px;
+  color: #FFCD11;
+  font-size: 13px;
+}
+
+#experienceDialogResponsibilities,
+#experienceDialogProjects {
+  padding-left: 22px;
+}
+
+#experienceDialogResponsibilities li,
+#experienceDialogProjects li {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+  .experience-dialog {
+    padding: 25px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-dialog[open] {
+    animation: none;
+  }
+
+  .experience-card {
+    transition: none;
+  }
+}
 </style></head><body>
 <div class="interactive-background" aria-hidden="true">
   <div class="particle-grid"></div>
@@ -759,7 +892,131 @@ footer {
   </div>
 
 </dialog>
-<section id="experience"><div class="wrap"><span class="eyebrow">03 / Experience</span><h2>Professional Experience</h2><div class="grid"><article class="card"><span class="meta">MANUFACTURING</span><h3>Caterpillar Inc.</h3><p><strong>College Intern</strong> · Batam, Indonesia</p><p>Engineering support, manufacturing improvement, material handling and digital solutions.</p></article><article class="card"><span class="meta">MACHINING</span><h3>NOV Provab</h3><p><strong>Assistant CNC Cutting Machine Operator</strong> · Internship</p><p>Exposure to CNC cutting operations involving pipe, H-beam and plate.</p></article></div></div></section>
+<!-- PROFESSIONAL EXPERIENCE SECTION -->
+
+<section id="experience">
+  <div class="wrap">
+
+    <span class="eyebrow">
+      03 / PROFESSIONAL EXPERIENCE
+    </span>
+
+    <h2>Professional Experience</h2>
+
+    <div class="grid">
+
+      <!-- CATERPILLAR INC. -->
+
+      <article class="card experience-card">
+
+        <span class="meta">
+          LOGISTICS & MANUFACTURING
+        </span>
+
+        <h3>Caterpillar Inc.</h3>
+
+        <p>
+          <strong>Logistics Planning Intern</strong>
+        </p>
+
+        <p>Batam, Indonesia</p>
+
+        <button
+          type="button"
+          class="experience-detail-btn"
+          data-experience="caterpillar"
+        >
+          View Experience Details ↗
+        </button>
+
+      </article>
+
+      <!-- NOV PROVAB -->
+
+      <article class="card experience-card">
+
+        <span class="meta">
+          CNC MACHINING & FABRICATION
+        </span>
+
+        <h3>NOV Provab</h3>
+
+        <p>
+          <strong>
+            Assistant CNC Cutting Machine Operator Intern
+          </strong>
+        </p>
+
+        <p>Batam, Indonesia</p>
+
+        <button
+          type="button"
+          class="experience-detail-btn"
+          data-experience="nov"
+        >
+          View Experience Details ↗
+        </button>
+
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- PROFESSIONAL EXPERIENCE POPUP -->
+
+<dialog
+  id="experienceDialog"
+  class="experience-dialog"
+  aria-labelledby="experienceDialogTitle"
+>
+
+  <button
+    type="button"
+    class="experience-close"
+    id="closeExperienceDialog"
+    aria-label="Close experience details"
+  >
+    ✕
+  </button>
+
+  <span class="eyebrow">
+    PROFESSIONAL EXPERIENCE
+  </span>
+
+  <h2 id="experienceDialogTitle"></h2>
+
+  <p
+    id="experienceDialogRole"
+    class="experience-role"
+  ></p>
+
+  <h3>Professional Overview</h3>
+
+  <div id="experienceDialogDescription"></div>
+
+  <h3>Key Responsibilities</h3>
+
+  <ul id="experienceDialogResponsibilities"></ul>
+
+  <div id="experienceProjectsSection">
+
+    <h3>Selected Projects</h3>
+
+    <ul id="experienceDialogProjects"></ul>
+
+  </div>
+
+  <h3>Technical Competencies</h3>
+
+  <div
+    id="experienceDialogSkills"
+    class="experience-skills"
+  ></div>
+
+</dialog>
 <section id="projects"><div class="wrap"><span class="eyebrow">04 / Projects &amp; Accomplishments</span><h2>Selected Projects</h2><p class="muted">Academic projects, industrial activities and manufacturing improvement work. Select a category or open a project for more details.</p><div class="filters" id="filters" role="group" aria-label="Filter projects"><button class="filter" type="button" data-filter="All" aria-pressed="true">All</button><button class="filter" type="button" data-filter="Design" aria-pressed="false">Engineering Design</button><button class="filter" type="button" data-filter="Welding" aria-pressed="false">Welding</button><button class="filter" type="button" data-filter="Quality" aria-pressed="false">Quality</button><button class="filter" type="button" data-filter="Digital" aria-pressed="false">Digital</button><button class="filter" type="button" data-filter="Leadership" aria-pressed="false">Leadership</button></div><div class="grid" id="projectGrid"></div><p class="note">Company project descriptions are intentionally high-level. Publish internal photos, documents and technical details only with permission.</p></div></section>
 <section id="certifications"><div class="wrap"><span class="eyebrow">05 / Credentials</span><h2>Certifications &amp; Training</h2><div class="grid" id="certGrid"></div><p class="note">Credential IDs, issuers and verification links can be added after confirmation. Names are based on LinkedIn profile information.</p></div></section>
 <section id="organizations"><div class="wrap"><span class="eyebrow">06 / Leadership</span><h2>Organizational Experience</h2><div class="grid"><article class="card"><span class="meta">POLIBATAM ENGLISH CLUB</span><h3>Vice Chairman</h3><p>Organizational leadership, coordination and program support.</p></article><article class="card"><span class="meta">POLIBATAM ENGLISH CLUB</span><h3>Great Advisory Council Member</h3><p>Advisory and organizational planning activities.</p></article><article class="card"><span class="meta">EVENT ORGANIZATION</span><h3>Committee &amp; Event Coordination</h3><p>Head of Committee for industrial visits to NOV Provab and McDermott; coordinator for PEC Eduplay and Big Deliberation / Big Delegation.</p></article></div></div></section>
@@ -1029,6 +1286,249 @@ educationDialog.addEventListener(
   function(event) {
     if (event.target === educationDialog) {
       educationDialog.close();
+    }
+  }
+);
+/* =========================================
+   PROFESSIONAL EXPERIENCE DATA
+========================================= */
+
+const experienceData = {
+
+  caterpillar: {
+    company: "Caterpillar Inc.",
+
+    role: "Logistics Planning Intern | Batam, Indonesia",
+
+    description: [
+      "As a Logistics Planning Intern at Caterpillar Inc., I have gained hands-on experience supporting logistics and manufacturing operations through engineering design, 3D modeling, 3D printing, process improvement, and digital solutions.",
+
+      "A significant part of my work involves using Autodesk Inventor to develop and redesign practical engineering solutions for material handling, warehouse organization, and manufacturing support. I also utilize OrcaSlicer to prepare 3D models for printing, including model scaling, slicing, and print preparation for a production line model diorama.",
+
+      "My project experience includes material handling trolley redesign, hose hanger design, warehouse safety guide rail design, and dimensional part validation. Additionally, I have contributed to digital documentation improvements using Microsoft Power Apps and SharePoint.",
+
+      "Through these activities, I have strengthened my engineering design capabilities, technical problem-solving skills, and understanding of logistics planning, manufacturing operations, and continuous improvement."
+    ],
+
+    responsibilities: [
+      "Engineering design and redesign using Autodesk Inventor",
+      "3D modeling and manufacturing layout visualization",
+      "3D printing preparation using OrcaSlicer",
+      "Material handling equipment design improvement",
+      "Warehouse safety and workplace organization design",
+      "Dimensional part validation",
+      "Digital documentation development",
+      "Logistics and manufacturing support",
+      "Continuous improvement activities"
+    ],
+
+    projects: [
+      "Production Line Model Diorama | Autodesk Inventor & OrcaSlicer",
+      "Material Handling Trolley Redesign | Autodesk Inventor",
+      "Hose Hanger Design | Autodesk Inventor",
+      "Warehouse Safety Guide Rail Design | Autodesk Inventor",
+      "Logistics 5S Documentation App | Microsoft Power Apps & SharePoint",
+      "Dimensional Part Validation"
+    ],
+
+    skills: [
+      "Autodesk Inventor",
+      "OrcaSlicer",
+      "Engineering Design",
+      "3D Modeling",
+      "3D Printing",
+      "Material Handling Design",
+      "Warehouse Safety Design",
+      "Manufacturing Improvement",
+      "Dimensional Validation",
+      "Microsoft Power Apps",
+      "Microsoft SharePoint",
+      "Continuous Improvement"
+    ]
+  },
+
+  nov: {
+    company: "NOV Provab",
+
+    role: "Assistant CNC Cutting Machine Operator Intern | Batam, Indonesia",
+
+    description: [
+      "During my internship at NOV Provab, I gained practical experience supporting CNC cutting operations in an industrial fabrication environment.",
+
+      "I assisted with CNC cutting activities involving pipes, H-beams, and steel plates while developing an understanding of machine operations, material preparation, dimensional requirements, and fabrication workflows.",
+
+      "This experience strengthened my understanding of industrial manufacturing processes, workshop safety, and the importance of accuracy and quality in fabrication operations."
+    ],
+
+    responsibilities: [
+      "Assisting CNC cutting operations",
+      "Supporting pipe cutting activities",
+      "Supporting H-beam cutting activities",
+      "Supporting plate cutting activities",
+      "Material preparation",
+      "Dimensional verification",
+      "Workshop safety",
+      "Manufacturing support"
+    ],
+
+    projects: [],
+
+    skills: [
+      "CNC Cutting Operations",
+      "Pipe Cutting",
+      "H-Beam Cutting",
+      "Plate Cutting",
+      "Manufacturing Processes",
+      "Dimensional Accuracy",
+      "Workshop Safety",
+      "Fabrication Operations"
+    ]
+  }
+
+};
+
+
+/* =========================================
+   EXPERIENCE POPUP FUNCTIONALITY
+========================================= */
+
+const experienceDialog =
+  document.getElementById("experienceDialog");
+
+const experienceButtons =
+  document.querySelectorAll(".experience-detail-btn");
+
+const closeExperienceButton =
+  document.getElementById("closeExperienceDialog");
+
+
+experienceButtons.forEach(function(button) {
+
+  button.addEventListener("click", function() {
+
+    const experienceId = button.dataset.experience;
+    const data = experienceData[experienceId];
+
+    if (!data) return;
+
+    // Company
+
+    document.getElementById(
+      "experienceDialogTitle"
+    ).textContent = data.company;
+
+    // Role
+
+    document.getElementById(
+      "experienceDialogRole"
+    ).textContent = data.role;
+
+    // Professional Overview
+
+    const descriptionContainer =
+      document.getElementById(
+        "experienceDialogDescription"
+      );
+
+    descriptionContainer.replaceChildren();
+
+    data.description.forEach(function(text) {
+
+      const paragraph = document.createElement("p");
+      paragraph.textContent = text;
+
+      descriptionContainer.appendChild(paragraph);
+
+    });
+
+    // Key Responsibilities
+
+    const responsibilitiesContainer =
+      document.getElementById(
+        "experienceDialogResponsibilities"
+      );
+
+    responsibilitiesContainer.replaceChildren();
+
+    data.responsibilities.forEach(function(item) {
+
+      const li = document.createElement("li");
+      li.textContent = item;
+
+      responsibilitiesContainer.appendChild(li);
+
+    });
+
+    // Selected Projects
+
+    const projectsContainer =
+      document.getElementById(
+        "experienceDialogProjects"
+      );
+
+    const projectsSection =
+      document.getElementById(
+        "experienceProjectsSection"
+      );
+
+    projectsContainer.replaceChildren();
+
+    projectsSection.hidden = data.projects.length === 0;
+
+    data.projects.forEach(function(project) {
+
+      const li = document.createElement("li");
+      li.textContent = project;
+
+      projectsContainer.appendChild(li);
+
+    });
+
+    // Technical Competencies
+
+    const skillsContainer =
+      document.getElementById(
+        "experienceDialogSkills"
+      );
+
+    skillsContainer.replaceChildren();
+
+    data.skills.forEach(function(skill) {
+
+      const span = document.createElement("span");
+      span.className = "experience-skill";
+      span.textContent = skill;
+
+      skillsContainer.appendChild(span);
+
+    });
+
+    // Open popup
+
+    experienceDialog.showModal();
+
+  });
+
+});
+
+
+// Close popup
+
+closeExperienceButton.addEventListener(
+  "click",
+  function() {
+    experienceDialog.close();
+  }
+);
+
+
+// Close when clicking outside popup
+
+experienceDialog.addEventListener(
+  "click",
+  function(event) {
+    if (event.target === experienceDialog) {
+      experienceDialog.close();
     }
   }
 );
