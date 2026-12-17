@@ -1249,7 +1249,7 @@ projects.push({
   category: "Design",
   description: "Designed a warehouse safety guide rail using Autodesk Inventor to provide a physical barrier around warehouse storage racks, supporting workplace safety and material handling operations."
 });
-const certifications=["SOLIDWORKS CSWA-Simulation", "Autodesk Certified User: Inventor", "Autodesk Certified User: AutoCAD", "Autodesk Certified User: Revit", "PMI Project Management Ready", "BNSP Mechanical Engineering Competency", "Lean Six Sigma White Belt", "Six Sigma White Belt"];
+const certifications=["SOLIDWORKS CSWA-Simulation", "Autodesk Certified User: Inventor", "Autodesk Certified User: AutoCAD", "Autodesk Certified User: Revit", "PMI Project Management Ready", "BNSP Mechanical Engineering Competency", "Lean Six Sigma White Belt", "Six Sigma White Belt", "TOEIC Listening and Reading"];
 const grid=document.getElementById('projectGrid');
 const dlg=document.getElementById('projectDialog');
 function addText(tag,cls,text,parent){const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=text;parent.appendChild(el);return el;}
@@ -1353,7 +1353,23 @@ const certificationDetails = [
       "Process Variation"
     ],
     image: "certificates/six-sigma-white-belt.jpg"
-  }
+  },
+  {
+  issuer: "ETS (Educational Testing Service)",
+
+  description:
+    "Achieved a TOEIC Listening and Reading score of 680, demonstrating English listening comprehension and reading proficiency in professional and workplace-related contexts.",
+
+  skills: [
+    "English Listening Comprehension",
+    "English Reading Comprehension",
+    "Workplace English",
+    "Professional Communication",
+    "TOEIC Score: 680"
+  ],
+
+  image: "certificates/toeic-listening-reading.jpg"
+}
 ];
 const certGrid = document.getElementById("certGrid");
 
