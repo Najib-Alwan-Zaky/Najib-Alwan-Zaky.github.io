@@ -1474,8 +1474,9 @@ certificateDialog.addEventListener("click", function(event) {
   if (event.target === certificateDialog) {
     certificateDialog.close();
   }
-});=new Date().getFullYear();
-
+});
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 // Activate scroll animations only when the observer is supported.
 if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
  const targets=[...document.querySelectorAll('main section:not(.hero) .wrap > .eyebrow, main section:not(.hero) .wrap > h2, main section:not(.hero) .wrap > .lead, main section:not(.hero) .wrap > .grid > .card, main section:not(.hero) .wrap > .skills, main section:not(.hero) .wrap > .filters')];
