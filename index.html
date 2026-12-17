@@ -738,6 +738,150 @@ footer {
     transition: none;
   }
 }
+/* CERTIFICATION CARDS */
+
+.certificate-detail-btn {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 10px 0;
+  background: transparent;
+  border: none;
+  color: #FFCD11;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.certificate-detail-btn:hover {
+  color: #FFE066;
+  text-decoration: underline;
+}
+
+/* CERTIFICATION POPUP */
+
+.certificate-dialog {
+  width: min(780px, 92vw);
+  max-height: 85vh;
+  padding: 35px;
+  background: #1B1B1B;
+  color: #FFFFFF;
+  border: 1px solid #FFCD11;
+  border-radius: 16px;
+  overflow-y: auto;
+}
+
+.certificate-dialog[open] {
+  animation: educationPopup 0.35s ease;
+}
+
+.certificate-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(6px);
+}
+
+.certificate-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 6px 12px;
+  background: #303030;
+  color: #FFFFFF;
+  border: 1px solid #555555;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.certificate-close:hover {
+  background: #FFCD11;
+  color: #111111;
+}
+
+.certificate-dialog h2 {
+  margin-top: 20px;
+  color: #FFFFFF;
+}
+
+.certificate-dialog h3 {
+  margin-top: 28px;
+  margin-bottom: 12px;
+  color: #FFCD11;
+}
+
+.certificate-dialog p {
+  color: #C4C4C4;
+  line-height: 1.8;
+}
+
+.certificate-issuer {
+  color: #FFCD11 !important;
+  font-weight: 600;
+}
+
+.certificate-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.certificate-skill {
+  padding: 8px 14px;
+  background: #303030;
+  border: 1px solid #555555;
+  border-radius: 20px;
+  color: #FFCD11;
+  font-size: 13px;
+}
+
+.certificate-image-container {
+  margin-top: 15px;
+  padding: 15px;
+  background: #282828;
+  border: 1px solid #444444;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.certificate-image-container img {
+  display: block;
+  max-width: 100%;
+  max-height: 420px;
+  width: auto;
+  height: auto;
+  margin: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.certificate-image-container img[hidden] {
+  display: none;
+}
+
+.certificate-view-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 20px;
+  background: #FFCD11;
+  color: #111111;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.certificate-view-btn[hidden] {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .certificate-dialog {
+    padding: 25px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .certificate-dialog[open] {
+    animation: none;
+  }
+}
 </style></head><body>
 <div class="interactive-background" aria-hidden="true">
   <div class="particle-grid"></div>
@@ -1024,6 +1168,75 @@ footer {
 <section id="skills"><div class="wrap"><span class="eyebrow">08 / Expertise</span><h2>Technical Skills &amp; Tools</h2><div class="skills"><span class="skill">Autodesk Inventor</span><span class="skill">AutoCAD</span><span class="skill">3D Modeling</span><span class="skill">Engineering Drawing</span><span class="skill">3D Printing</span><span class="skill">OrcaSlicer</span><span class="skill">Welding &amp; Fabrication</span><span class="skill">WPS / PQR / ITP</span><span class="skill">Radiographic Testing</span><span class="skill">Dimensional Inspection</span><span class="skill">Microsoft Power Apps</span><span class="skill">SharePoint</span><span class="skill">Microsoft Excel</span><span class="skill">Continuous Improvement</span><span class="skill">Project Coordination</span></div></div></section>
 <section id="contact" class="contact"><div class="wrap"><span class="eyebrow">09 / Contact</span><h2>Let's Connect.</h2><p class="lead muted">Interested in manufacturing, welding, engineering design or continuous improvement? Connect with me on LinkedIn.</p><div class="actions" style="justify-content:center"><a class="button primary" href="https://www.linkedin.com/in/najibalwanzaky/" target="_blank" rel="noopener noreferrer">View LinkedIn Profile ↗</a></div></div></section></main>
 <footer>© <span id="year">2026</span> Najib Alwan Zaky · Engineering Portfolio</footer>
+<!-- CERTIFICATION POPUP -->
+
+<dialog
+  id="certificateDialog"
+  class="certificate-dialog"
+  aria-labelledby="certificateDialogTitle"
+>
+
+  <button
+    type="button"
+    class="certificate-close"
+    id="closeCertificateDialog"
+    aria-label="Close certificate details"
+  >
+    ✕
+  </button>
+
+  <span class="eyebrow">
+    PROFESSIONAL CREDENTIAL
+  </span>
+
+  <h2 id="certificateDialogTitle"></h2>
+
+  <p
+    id="certificateDialogIssuer"
+    class="certificate-issuer"
+  ></p>
+
+  <h3>Certification Overview</h3>
+
+  <p id="certificateDialogDescription"></p>
+
+  <h3>Related Competencies</h3>
+
+  <div
+    id="certificateDialogSkills"
+    class="certificate-skills"
+  ></div>
+
+  <h3>Certificate Preview</h3>
+
+  <div class="certificate-image-container">
+
+    <img
+      id="certificateDialogImage"
+      alt="Certificate preview"
+      loading="lazy"
+    >
+
+    <p
+      id="certificateImageUnavailable"
+      hidden
+    >
+      Certificate image has not been uploaded yet.
+    </p>
+
+  </div>
+
+  <a
+    id="certificateFullImage"
+    class="certificate-view-btn"
+    target="_blank"
+    rel="noopener noreferrer"
+    hidden
+  >
+    View Full Certificate ↗
+  </a>
+
+</dialog>
 <dialog id="projectDialog" aria-labelledby="dialogTitle"><button class="close" type="button" id="closeDialog" aria-label="Close project details">✕</button><span class="meta" id="dialogMeta"></span><h2 id="dialogTitle"></h2><p id="dialogRole"></p><p id="dialogDescription"></p></dialog>
 <script>
 const projects=[{"title": "Industrial Visit NOV Provab", "period": "Jan 2026", "role": "Head of Committee", "category": "Leadership", "description": "Planned, coordinated and executed an industrial visit covering welding, pre-fabrication, blasting and painting, HSE, NDT and inspection. Managed organizational, technical and administrative coordination."}, {"title": "Welding Booth Development Project", "period": "Oct 2025 – Jan 2026", "role": "Team Member", "category": "Welding", "description": "Contributed to pWPS, WPS, PQR and ITP documentation, 2D CAD drawings, frame welding and technical presentation as part of a project-based learning team."}, {"title": "Industrial Visit McDermott", "period": "Dec 2025", "role": "Head of Committee", "category": "Leadership", "description": "Coordinated the industrial visit and participated in sessions covering welding, non-destructive testing and quality control."}, {"title": "Radiographic Testing Inspection", "period": "Jun – Aug 2025", "role": "Team Member", "category": "Quality", "description": "Reviewed radiographic films, identified weld discontinuities, evaluated indications against applicable acceptance criteria and prepared a project report."}, {"title": "Polibatam Annual Conference", "period": "Oct 2024", "role": "Committee Member", "category": "Leadership", "description": "Supported the organization and operation of an academic conference."}, {"title": "Big Deliberation and Big Delegation", "period": "Jan 2024", "role": "Event Division Coordinator", "category": "Leadership", "description": "Coordinated event activities for the Polibatam English Club leadership election and deliberation."}, {"title": "PEC Eduplay 2023", "period": "Nov 2023", "role": "Event Division Coordinator", "category": "Leadership", "description": "Coordinated educational activities designed to help children explore English through playful learning."}, {"title": "Production Line Model Diorama", "period": "Internship project", "role": "Engineering contributor", "category": "Design", "description": "Developed a scaled manufacturing facility layout model using Autodesk Inventor, OrcaSlicer and 3D printing."}, {"title": "Logistics 5S Documentation App", "period": "Internship project", "role": "App developer", "category": "Digital", "description": "Built a documentation workflow using Microsoft Power Apps and SharePoint for logistics 5S records."}, {"title": "Material Handling Trolley Redesign", "period": "Internship project", "role": "Engineering contributor", "category": "Design", "description": "Designed improvements for material-handling trolleys and explored part arrangements."}, {"title": "Hose Hanger Design", "period": "Internship project", "role": "Engineering contributor", "category": "Design", "description": "Developed a hose hanger design using Autodesk Inventor to support workplace organization and manufacturing operations.."}, {"title": "Dimensional Part Validation", "period": "Internship activity", "role": "Engineering support", "category": "Quality", "description": "Supported dimensional verification of manufactured parts."}, {"title": "Welding Defect Root Cause Analysis", "period": "Academic research in progress", "role": "Researcher", "category": "Welding", "description": "Investigating possible contributors to lack-of-fusion defects, including joint design, fit-up, WPS and human factors. No post-redesign improvement is claimed."}];
@@ -1043,7 +1256,225 @@ function addText(tag,cls,text,parent){const el=document.createElement(tag);if(cl
 projects.forEach((p,i)=>{const card=document.createElement('article');card.className='card';card.dataset.category=p.category;addText('span','meta',p.period,card);addText('h3','',p.title,card);addText('p','',p.role,card);addText('span','tag',p.category,card);card.appendChild(document.createElement('br'));const btn=addText('button','detail','View details →',card);btn.type='button';btn.setAttribute('aria-label','View details for '+p.title);btn.addEventListener('click',()=>{document.getElementById('dialogMeta').textContent=p.period+' · '+p.category;document.getElementById('dialogTitle').textContent=p.title;document.getElementById('dialogRole').textContent='Role: '+p.role;document.getElementById('dialogDescription').textContent=p.description;if(typeof dlg.showModal==='function')dlg.showModal();});grid.appendChild(card);});
 document.getElementById('closeDialog').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));document.querySelectorAll('#projectGrid .card').forEach(c=>{c.hidden=btn.dataset.filter!=='All'&&c.dataset.category!==btn.dataset.filter;});}));
-const certGrid=document.getElementById('certGrid');certifications.forEach((name,i)=>{const card=document.createElement('article');card.className='card';addText('span','meta','CREDENTIAL '+String(i+1).padStart(2,'0'),card);addText('h3','',name,card);certGrid.appendChild(card);});document.getElementById('year').textContent=new Date().getFullYear();
+/* CERTIFICATION DETAILS */
+
+const certificationDetails = [
+  {
+    issuer: "Dassault Systèmes",
+    description:
+      "Certification in foundational simulation concepts using SOLIDWORKS, including simulation setup, material properties, loads, fixtures, and interpretation of analysis results.",
+    skills: [
+      "SOLIDWORKS Simulation",
+      "Finite Element Analysis",
+      "Simulation Setup",
+      "Engineering Analysis"
+    ],
+    image: "certificates/solidworks-cswa-simulation.jpg"
+  },
+  {
+    issuer: "Autodesk",
+    description:
+      "Certification demonstrating foundational skills in Autodesk Inventor, including parametric 3D modeling, part creation, assembly design, and engineering drawings.",
+    skills: [
+      "Autodesk Inventor",
+      "3D Modeling",
+      "Assembly Design",
+      "Engineering Drawing"
+    ],
+    image: "certificates/autodesk-inventor.jpg"
+  },
+  {
+    issuer: "Autodesk",
+    description:
+      "Certification covering foundational AutoCAD skills, including 2D drafting, drawing modification, annotation, and technical drawing preparation.",
+    skills: [
+      "AutoCAD",
+      "2D Drafting",
+      "Technical Drawing",
+      "Drawing Annotation"
+    ],
+    image: "certificates/autodesk-autocad.jpg"
+  },
+  {
+    issuer: "Autodesk",
+    description:
+      "Certification covering foundational Autodesk Revit skills for architectural building information modeling and digital building documentation.",
+    skills: [
+      "Autodesk Revit",
+      "Building Information Modeling",
+      "3D Modeling",
+      "Architectural Documentation"
+    ],
+    image: "certificates/autodesk-revit.jpg"
+  },
+  {
+    issuer: "Project Management Institute",
+    description:
+      "A foundational project management credential covering project planning, scheduling, stakeholder communication, project delivery approaches, and basic project management principles.",
+    skills: [
+      "Project Management",
+      "Project Planning",
+      "Scheduling",
+      "Stakeholder Communication"
+    ],
+    image: "certificates/pmi-project-management-ready.jpg"
+  },
+  {
+    issuer: "BNSP",
+    description:
+      "National professional competency certification related to mechanical engineering and machining skills. The exact competency scope should follow the issued certificate.",
+    skills: [
+      "Machining",
+      "Manufacturing Processes",
+      "Technical Competency"
+    ],
+    image: "certificates/bnsp-machining.jpg"
+  },
+  {
+    issuer: "To be confirmed",
+    description:
+      "Foundational training in Lean Six Sigma concepts, including process improvement, waste reduction, and basic quality improvement principles.",
+    skills: [
+      "Lean Principles",
+      "Waste Reduction",
+      "Continuous Improvement",
+      "Process Improvement"
+    ],
+    image: "certificates/lean-six-sigma-white-belt.jpg"
+  },
+  {
+    issuer: "To be confirmed",
+    description:
+      "Foundational training in Six Sigma principles, including variation reduction, quality improvement, and introductory DMAIC concepts.",
+    skills: [
+      "Six Sigma",
+      "DMAIC Fundamentals",
+      "Quality Improvement",
+      "Process Variation"
+    ],
+    image: "certificates/six-sigma-white-belt.jpg"
+  }
+];
+const certGrid = document.getElementById("certGrid");
+
+const certificateDialog =
+  document.getElementById("certificateDialog");
+
+const certificateImage =
+  document.getElementById("certificateDialogImage");
+
+const certificateImageUnavailable =
+  document.getElementById("certificateImageUnavailable");
+
+const certificateFullImage =
+  document.getElementById("certificateFullImage");
+
+certifications.forEach(function(name, index) {
+
+  const card = document.createElement("article");
+  card.className = "card";
+
+  addText(
+    "span",
+    "meta",
+    "CREDENTIAL " + String(index + 1).padStart(2, "0"),
+    card
+  );
+
+  addText("h3", "", name, card);
+
+  const button = addText(
+    "button",
+    "certificate-detail-btn",
+    "View Certificate Details ↗",
+    card
+  );
+
+  button.type = "button";
+
+  button.addEventListener("click", function() {
+
+    const data = certificationDetails[index];
+
+    if (!data) return;
+
+    document.getElementById(
+      "certificateDialogTitle"
+    ).textContent = name;
+
+    document.getElementById(
+      "certificateDialogIssuer"
+    ).textContent = "Issuer: " + data.issuer;
+
+    document.getElementById(
+      "certificateDialogDescription"
+    ).textContent = data.description;
+
+    const skillsContainer =
+      document.getElementById("certificateDialogSkills");
+
+    skillsContainer.replaceChildren();
+
+    data.skills.forEach(function(skill) {
+
+      const span = document.createElement("span");
+
+      span.className = "certificate-skill";
+      span.textContent = skill;
+
+      skillsContainer.appendChild(span);
+
+    });
+
+    // Certificate image
+
+    certificateImage.hidden = true;
+    certificateImage.removeAttribute("src");
+
+    certificateImageUnavailable.hidden = true;
+    certificateFullImage.hidden = true;
+    certificateFullImage.removeAttribute("href");
+
+    certificateImage.onload = function() {
+      certificateImage.hidden = false;
+      certificateImageUnavailable.hidden = true;
+      certificateFullImage.href = data.image;
+      certificateFullImage.hidden = false;
+    };
+
+    certificateImage.onerror = function() {
+      certificateImage.hidden = true;
+      certificateImageUnavailable.hidden = false;
+      certificateFullImage.hidden = true;
+    };
+
+    certificateImage.alt = name + " certificate";
+
+    if (data.image) {
+      certificateImage.src = data.image;
+    } else {
+      certificateImageUnavailable.hidden = false;
+    }
+
+    certificateDialog.showModal();
+
+  });
+
+  certGrid.appendChild(card);
+
+});
+
+document.getElementById(
+  "closeCertificateDialog"
+).addEventListener("click", function() {
+  certificateDialog.close();
+});
+
+certificateDialog.addEventListener("click", function(event) {
+  if (event.target === certificateDialog) {
+    certificateDialog.close();
+  }
+});=new Date().getFullYear();
 
 // Activate scroll animations only when the observer is supported.
 if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
