@@ -835,4 +835,201 @@ if (
     }, { passive: true });
   }
 }
+/* =========================================
+   EDUCATION DATA
+========================================= */
+
+const educationData = {
+
+  polibatam: {
+    institution: "Politeknik Negeri Batam",
+
+    program:
+      "D4 Welding and Fabrication Engineering Technology | 2023 – Present",
+
+    description: [
+      "My studies in Welding and Fabrication Engineering Technology at Politeknik Negeri Batam combine theoretical engineering knowledge with hands-on training in welding, fabrication, inspection, and manufacturing processes.",
+
+      "I have gained practical experience in Shielded Metal Arc Welding (SMAW), Flux-Cored Arc Welding (FCAW), Gas Metal Arc Welding (GMAW), Gas Tungsten Arc Welding (GTAW/TIG), Submerged Arc Welding (SAW), and Oxy-Fuel Welding (OFW).",
+
+      "My academic training also covers welding procedure development, quality control, Non-Destructive Testing (NDT), engineering drawing, and fabrication planning. Through project-based learning, I have participated in welding fabrication, technical documentation, and radiographic inspection activities."
+    ],
+
+    skills: [
+      "SMAW",
+      "FCAW",
+      "GMAW",
+      "GTAW / TIG",
+      "SAW",
+      "Oxy-Fuel Welding",
+      "WPS",
+      "PQR",
+      "ITP",
+      "Welding Inspection",
+      "Radiographic Testing",
+      "NDT",
+      "Fabrication Engineering",
+      "Engineering Drawing"
+    ],
+
+    projects: [
+      "Welding Booth Development Project",
+      "Radiographic Testing Inspection"
+    ]
+  },
+
+  smk: {
+    institution: "SMK Negeri 5 Batam",
+
+    program: "Machining Technology | Graduated 2023",
+
+    description: [
+      "My vocational education in Machining Technology at SMK Negeri 5 Batam provided a strong technical foundation in conventional machining, CNC machining, CAD/CAM programming, engineering design, and dimensional measurement.",
+
+      "Through hands-on workshop training, I developed practical skills in conventional turning, milling, and drilling, as well as CNC turning and CNC milling. These activities strengthened my understanding of machining operations, cutting parameters, manufacturing accuracy, and workshop safety.",
+
+      "I also gained experience in CNC programming using Mastercam X5 and developed 2D drafting and 3D modeling skills using Autodesk Inventor, AutoCAD, and SOLIDWORKS. This technical foundation supported my transition into advanced studies in welding and fabrication engineering."
+    ],
+
+    skills: [
+      "Conventional Turning",
+      "Conventional Milling",
+      "Drilling Operations",
+      "CNC Turning",
+      "CNC Milling",
+      "CNC Programming",
+      "Mastercam X5",
+      "CAD/CAM Programming",
+      "Autodesk Inventor",
+      "AutoCAD",
+      "SOLIDWORKS",
+      "2D Engineering Drawing",
+      "3D Modeling",
+      "Dimensional Measurement",
+      "Machining Processes",
+      "Workshop Safety"
+    ],
+
+    projects: []
+  }
+};
+
+
+/* =========================================
+   EDUCATION POPUP FUNCTIONALITY
+========================================= */
+
+const educationDialog =
+  document.getElementById("educationDialog");
+
+const educationButtons =
+  document.querySelectorAll(".education-detail-btn");
+
+const closeEducationButton =
+  document.getElementById("closeEducationDialog");
+
+
+educationButtons.forEach(function(button) {
+
+  button.addEventListener("click", function() {
+
+    const educationId = button.dataset.education;
+    const data = educationData[educationId];
+
+    if (!data) return;
+
+    // Institution
+
+    document.getElementById(
+      "educationDialogTitle"
+    ).textContent = data.institution;
+
+    // Program
+
+    document.getElementById(
+      "educationDialogProgram"
+    ).textContent = data.program;
+
+    // Description
+
+    const descriptionContainer =
+      document.getElementById(
+        "educationDialogDescription"
+      );
+
+    descriptionContainer.replaceChildren();
+
+    data.description.forEach(function(text) {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = text;
+      descriptionContainer.appendChild(paragraph);
+    });
+
+    // Core Competencies
+
+    const skillsContainer =
+      document.getElementById(
+        "educationDialogSkills"
+      );
+
+    skillsContainer.replaceChildren();
+
+    data.skills.forEach(function(skill) {
+      const span = document.createElement("span");
+      span.className = "education-skill";
+      span.textContent = skill;
+      skillsContainer.appendChild(span);
+    });
+
+    // Related Academic Projects
+
+    const projectsContainer =
+      document.getElementById(
+        "educationDialogProjects"
+      );
+
+    const projectsSection =
+      document.getElementById(
+        "educationProjectsSection"
+      );
+
+    projectsContainer.replaceChildren();
+
+    projectsSection.hidden = data.projects.length === 0;
+
+    data.projects.forEach(function(project) {
+      const li = document.createElement("li");
+      li.textContent = project;
+      projectsContainer.appendChild(li);
+    });
+
+    // Open popup
+
+    educationDialog.showModal();
+
+  });
+
+});
+
+
+// Close popup
+
+closeEducationButton.addEventListener(
+  "click",
+  function() {
+    educationDialog.close();
+  }
+);
+
+
+// Close when clicking outside popup
+
+educationDialog.addEventListener(
+  "click",
+  function(event) {
+    if (event.target === educationDialog) {
+      educationDialog.close();
+    }
+  }
+);
 </script><script src="particle-background.js" defer></script></body></html>
