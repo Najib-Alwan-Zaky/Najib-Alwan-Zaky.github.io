@@ -455,6 +455,156 @@ footer {
 .ring {
   border-color: rgba(255, 205, 17, 0.45) !important;
 }
+/* EDUCATION INTERACTIVE CARDS */
+
+.education-card {
+  position: relative;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.education-card:hover {
+  transform: translateY(-5px);
+  border-color: #FFCD11;
+}
+
+.education-detail-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 0;
+  background: transparent;
+  border: none;
+  color: #FFCD11;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.education-detail-btn:hover {
+  color: #FFE066;
+  text-decoration: underline;
+}
+
+/* EDUCATION POPUP */
+
+.education-dialog {
+  width: min(750px, 92vw);
+  max-height: 85vh;
+  padding: 35px;
+  background: #1B1B1B;
+  color: #FFFFFF;
+  border: 1px solid #FFCD11;
+  border-radius: 16px;
+  box-shadow: 0 25px 80px rgba(0,0,0,0.65);
+  overflow-y: auto;
+}
+
+.education-dialog[open] {
+  animation: educationPopup 0.35s ease;
+}
+
+.education-dialog::backdrop {
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(6px);
+}
+
+@keyframes educationPopup {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.education-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 6px 12px;
+  background: #303030;
+  color: #FFFFFF;
+  border: 1px solid #555555;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.education-close:hover {
+  background: #FFCD11;
+  color: #111111;
+}
+
+.education-dialog h2 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: #FFFFFF;
+}
+
+.education-dialog h3 {
+  margin-top: 28px;
+  margin-bottom: 12px;
+  color: #FFCD11;
+}
+
+.education-dialog p {
+  color: #C4C4C4;
+  line-height: 1.8;
+}
+
+.education-program {
+  color: #FFCD11 !important;
+  font-weight: 600;
+}
+
+/* COMPETENCY TAGS */
+
+.education-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.education-skill {
+  padding: 8px 14px;
+  background: #303030;
+  border: 1px solid #555555;
+  border-radius: 20px;
+  color: #FFCD11;
+  font-size: 13px;
+}
+
+/* ACADEMIC PROJECTS */
+
+#educationDialogProjects {
+  padding-left: 22px;
+  color: #C4C4C4;
+}
+
+#educationDialogProjects li {
+  margin-bottom: 10px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .education-dialog {
+    padding: 25px 20px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .education-dialog[open] {
+    animation: none;
+  }
+
+  .education-card {
+    transition: none;
+  }
+}
 </style></head><body>
 <div class="interactive-background" aria-hidden="true">
   <div class="particle-grid"></div>
@@ -466,8 +616,149 @@ footer {
   </div>
 </div><div class="cursor-ambient" aria-hidden="true"></div><header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="#home">NAZ.</a><div class="links"><a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#certifications">Certifications</a><a href="#organizations">Organizations</a><a href="#skills">Expertise</a><a href="#contact">Contact</a></div></nav></header>
 <main><section class="hero" id="home"><div class="wrap hero-layout"><div class="hero-copy"><span class="eyebrow">Welding · Fabrication · Manufacturing</span><h1>Najib Alwan <span>Zaky.</span></h1><p class="lead">Turning engineering ideas into practical manufacturing solutions.</p><p class="muted" style="max-width:720px">Welding and Fabrication Engineering Technology student at Politeknik Negeri Batam with experience in engineering design, manufacturing support and digital documentation.</p><div class="actions"><a class="button primary" href="#projects">Explore Projects ↗</a><a class="button" href="https://www.linkedin.com/in/najibalwanzaky/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="button" href="#contact">Let's Connect →</a></div></div><div class="portrait-shell"><img src="profile.jpg" alt="Portrait photo provided for the portfolio" width="400" height="400"><div class="portrait-caption">Engineering · Manufacturing · Design</div></div></div></section>
-<section id="about"><div class="wrap"><span class="eyebrow">01 / About</span><h2>Engineering that works on the shop floor.</h2><p class="lead muted">I combine academic training in welding and fabrication with hands-on exposure to manufacturing operations, engineering design, 3D printing and practical process improvement.</p></div></section>
-<section id="education"><div class="wrap"><span class="eyebrow">02 / Education</span><h2>Education</h2><div class="grid"><article class="card"><span class="meta">2023 – Present</span><h3>Politeknik Negeri Batam</h3><p>D4 · Welding and Fabrication Engineering Technology</p></article><article class="card"><span class="meta">Graduated 2023</span><h3>SMK Negeri 5 Batam</h3><p>Machining Technology</p></article></div></div></section>
+<section id="about">
+  <div class="wrap">
+
+    <span class="eyebrow">01 / ABOUT</span>
+
+    <h2>
+      Bridging Engineering Design and
+      Real-World Manufacturing.
+    </h2>
+
+    <p class="lead muted">
+      I'm Najib Alwan Zaky, a Welding and Fabrication
+      Engineering Technology student at Politeknik
+      Negeri Batam, with hands-on industrial experience
+      at Caterpillar and NOV Provab.
+    </p>
+
+    <p class="lead muted">
+      My experience spans manufacturing operations,
+      engineering design, welding and fabrication,
+      and continuous improvement. I've contributed
+      to practical engineering projects involving
+      material handling equipment design, 3D modeling
+      and printing, dimensional validation, and digital
+      documentation solutions using Microsoft Power Apps
+      and SharePoint.
+    </p>
+
+    <p class="lead muted">
+      With a strong interest in manufacturing engineering
+      and process improvement, I aim to combine technical
+      knowledge, digital tools, and practical problem-solving
+      to develop solutions that improve manufacturing
+      operations.
+    </p>
+
+  </div>
+</section>
+<!-- EDUCATION SECTION -->
+
+<section id="education">
+  <div class="wrap">
+
+    <span class="eyebrow">02 / EDUCATION</span>
+
+    <h2>Education</h2>
+
+    <div class="grid">
+
+      <!-- POLITEKNIK NEGERI BATAM -->
+
+      <article class="card education-card">
+
+        <span class="meta">2023 – Present</span>
+
+        <h3>Politeknik Negeri Batam</h3>
+
+        <p>
+          D4 · Welding and Fabrication
+          Engineering Technology
+        </p>
+
+        <button
+          type="button"
+          class="education-detail-btn"
+          data-education="polibatam"
+        >
+          View Education Details ↗
+        </button>
+
+      </article>
+
+      <!-- SMK NEGERI 5 BATAM -->
+
+      <article class="card education-card">
+
+        <span class="meta">Graduated 2023</span>
+
+        <h3>SMK Negeri 5 Batam</h3>
+
+        <p>Machining Technology</p>
+
+        <button
+          type="button"
+          class="education-detail-btn"
+          data-education="smk"
+        >
+          View Education Details ↗
+        </button>
+
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION POPUP -->
+
+<dialog
+  id="educationDialog"
+  class="education-dialog"
+  aria-labelledby="educationDialogTitle"
+>
+
+  <button
+    type="button"
+    class="education-close"
+    id="closeEducationDialog"
+    aria-label="Close education details"
+  >
+    ✕
+  </button>
+
+  <span class="eyebrow">EDUCATION DETAILS</span>
+
+  <h2 id="educationDialogTitle"></h2>
+
+  <p
+    id="educationDialogProgram"
+    class="education-program"
+  ></p>
+
+  <h3>Education Overview</h3>
+
+  <div id="educationDialogDescription"></div>
+
+  <h3>Core Competencies</h3>
+
+  <div
+    id="educationDialogSkills"
+    class="education-skills"
+  ></div>
+
+  <div id="educationProjectsSection">
+
+    <h3>Related Academic Projects</h3>
+
+    <ul id="educationDialogProjects"></ul>
+
+  </div>
+
+</dialog>
 <section id="experience"><div class="wrap"><span class="eyebrow">03 / Experience</span><h2>Professional Experience</h2><div class="grid"><article class="card"><span class="meta">MANUFACTURING</span><h3>Caterpillar Inc.</h3><p><strong>College Intern</strong> · Batam, Indonesia</p><p>Engineering support, manufacturing improvement, material handling and digital solutions.</p></article><article class="card"><span class="meta">MACHINING</span><h3>NOV Provab</h3><p><strong>Assistant CNC Cutting Machine Operator</strong> · Internship</p><p>Exposure to CNC cutting operations involving pipe, H-beam and plate.</p></article></div></div></section>
 <section id="projects"><div class="wrap"><span class="eyebrow">04 / Projects &amp; Accomplishments</span><h2>Selected Projects</h2><p class="muted">Academic projects, industrial activities and manufacturing improvement work. Select a category or open a project for more details.</p><div class="filters" id="filters" role="group" aria-label="Filter projects"><button class="filter" type="button" data-filter="All" aria-pressed="true">All</button><button class="filter" type="button" data-filter="Design" aria-pressed="false">Engineering Design</button><button class="filter" type="button" data-filter="Welding" aria-pressed="false">Welding</button><button class="filter" type="button" data-filter="Quality" aria-pressed="false">Quality</button><button class="filter" type="button" data-filter="Digital" aria-pressed="false">Digital</button><button class="filter" type="button" data-filter="Leadership" aria-pressed="false">Leadership</button></div><div class="grid" id="projectGrid"></div><p class="note">Company project descriptions are intentionally high-level. Publish internal photos, documents and technical details only with permission.</p></div></section>
 <section id="certifications"><div class="wrap"><span class="eyebrow">05 / Credentials</span><h2>Certifications &amp; Training</h2><div class="grid" id="certGrid"></div><p class="note">Credential IDs, issuers and verification links can be added after confirmation. Names are based on LinkedIn profile information.</p></div></section>
