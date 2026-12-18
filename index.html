@@ -882,6 +882,36 @@ footer {
     animation: none;
   }
 }
+/* CERTIFICATE PREVIEW FIX */
+
+.certificate-image-container img[hidden] {
+  display: none !important;
+}
+
+.certificate-image-container img:not([hidden]) {
+  display: block !important;
+  max-width: 100%;
+  max-height: 420px;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+#certificateImageUnavailable[hidden] {
+  display: none !important;
+}
+
+#certificateImageUnavailable:not([hidden]) {
+  display: block !important;
+  padding: 20px;
+  color: #C4C4C4;
+  text-align: center;
+}
+
+#certificateFullImage[hidden] {
+  display: none !important;
+}
 </style></head><body>
 <div class="interactive-background" aria-hidden="true">
   <div class="particle-grid"></div>
@@ -1442,36 +1472,42 @@ certifications.forEach(function(name, index) {
 
     });
 
-    // Certificate image
+    // CERTIFICATE IMAGE PREVIEW
 
-    certificateImage.hidden = true;
-    certificateImage.removeAttribute("src");
+certificateImage.onload = null;
+certificateImage.onerror = null;
 
+certificateImage.hidden = true;
+certificateImage.removeAttribute("src");
+
+certificateImageUnavailable.hidden = true;
+
+certificateFullImage.hidden = true;
+certificateFullImage.removeAttribute("href");
+
+certificateImage.alt = name + " certificate";
+
+if (data.image) {
+
+  certificateImage.onload = function() {
+    certificateImage.hidden = false;
     certificateImageUnavailable.hidden = true;
+
+    certificateFullImage.href = data.image;
+    certificateFullImage.hidden = false;
+  };
+
+  certificateImage.onerror = function() {
+    certificateImage.hidden = true;
+    certificateImageUnavailable.hidden = false;
     certificateFullImage.hidden = true;
-    certificateFullImage.removeAttribute("href");
+  };
 
-    certificateImage.onload = function() {
-      certificateImage.hidden = false;
-      certificateImageUnavailable.hidden = true;
-      certificateFullImage.href = data.image;
-      certificateFullImage.hidden = false;
-    };
+  certificateImage.src = data.image;
 
-    certificateImage.onerror = function() {
-      certificateImage.hidden = true;
-      certificateImageUnavailable.hidden = false;
-      certificateFullImage.hidden = true;
-    };
-
-    certificateImage.alt = name + " certificate";
-
-    if (data.image) {
-      certificateImage.src = data.image;
-    } else {
-      certificateImageUnavailable.hidden = false;
-    }
-
+} else {
+  certificateImageUnavailable.hidden = false;
+}
     certificateDialog.showModal();
 
   });
