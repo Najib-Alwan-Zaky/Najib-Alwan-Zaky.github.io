@@ -912,6 +912,189 @@ footer {
 #certificateFullImage[hidden] {
   display: none !important;
 }
+/* ORGANIZATIONAL EXPERIENCE */
+
+.organization-detail-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 0;
+  background: transparent;
+  border: none;
+  color: #FFCD11;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.organization-detail-btn:hover {
+  color: #FFE066;
+  text-decoration: underline;
+}
+
+/* ORGANIZATION POPUP */
+
+.organization-dialog {
+  width: min(780px, 92vw);
+  max-height: 85vh;
+  padding: 35px;
+  background: #202020;
+  color: #FFFFFF;
+  border: 1px solid #FFCD11;
+  border-radius: 16px;
+  overflow-y: auto;
+}
+
+.organization-dialog[open] {
+  animation: educationPopup 0.35s ease;
+}
+
+.organization-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(6px);
+}
+
+.organization-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 6px 12px;
+  background: #303030;
+  color: #FFFFFF;
+  border: 1px solid #555555;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.organization-close:hover {
+  background: #FFCD11;
+  color: #111111;
+}
+
+.organization-dialog h2 {
+  margin-top: 20px;
+  color: #FFFFFF;
+}
+
+.organization-dialog h3 {
+  margin-top: 28px;
+  margin-bottom: 12px;
+  color: #FFCD11;
+}
+
+.organization-dialog p {
+  color: #C4C4C4;
+  line-height: 1.8;
+}
+
+.organization-role {
+  color: #FFCD11 !important;
+  font-weight: 600;
+}
+
+/* ACTIVITY LIST */
+
+.organization-activity {
+  width: 100%;
+  display: block;
+  text-align: left;
+  margin-bottom: 12px;
+  padding: 17px 20px;
+  background: #292929;
+  border: 1px solid #484848;
+  border-radius: 10px;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.organization-activity:hover {
+  border-color: #FFCD11;
+  background: #333333;
+}
+
+.organization-activity strong {
+  display: block;
+  font-size: 15px;
+}
+
+.organization-activity span {
+  display: block;
+  margin-top: 5px;
+  color: #C4C4C4;
+  font-size: 13px;
+}
+
+/* BACK BUTTON */
+
+.organization-back {
+  margin: 15px 0;
+  padding: 10px 0;
+  background: transparent;
+  border: none;
+  color: #FFCD11;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.organization-back:hover {
+  text-decoration: underline;
+}
+
+/* CERTIFICATE PREVIEW */
+
+.organization-certificate-container {
+  margin-top: 15px;
+  padding: 15px;
+  background: #282828;
+  border: 1px solid #444444;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.organization-certificate-container img {
+  display: block;
+  max-width: 100%;
+  max-height: 450px;
+  width: auto;
+  height: auto;
+  margin: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.organization-certificate-container img[hidden] {
+  display: none !important;
+}
+
+.organization-view-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 20px;
+  background: #FFCD11;
+  color: #111111;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.organization-view-btn[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .organization-dialog {
+    padding: 25px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .organization-dialog[open] {
+    animation: none;
+  }
+
+  .organization-activity {
+    transition: none;
+  }
+}
 </style></head><body>
 <div class="interactive-background" aria-hidden="true">
   <div class="particle-grid"></div>
@@ -1193,7 +1376,125 @@ footer {
 </dialog>
 <section id="projects"><div class="wrap"><span class="eyebrow">04 / Projects &amp; Accomplishments</span><h2>Selected Projects</h2><p class="muted">Academic projects, industrial activities and manufacturing improvement work. Select a category or open a project for more details.</p><div class="filters" id="filters" role="group" aria-label="Filter projects"><button class="filter" type="button" data-filter="All" aria-pressed="true">All</button><button class="filter" type="button" data-filter="Design" aria-pressed="false">Engineering Design</button><button class="filter" type="button" data-filter="Welding" aria-pressed="false">Welding</button><button class="filter" type="button" data-filter="Quality" aria-pressed="false">Quality</button><button class="filter" type="button" data-filter="Digital" aria-pressed="false">Digital</button><button class="filter" type="button" data-filter="Leadership" aria-pressed="false">Leadership</button></div><div class="grid" id="projectGrid"></div><p class="note">Company project descriptions are intentionally high-level. Publish internal photos, documents and technical details only with permission.</p></div></section>
 <section id="certifications"><div class="wrap"><span class="eyebrow">05 / Credentials</span><h2>Certifications &amp; Training</h2><div class="grid" id="certGrid"></div><p class="note">Credential IDs, issuers and verification links can be added after confirmation. Names are based on LinkedIn profile information.</p></div></section>
-<section id="organizations"><div class="wrap"><span class="eyebrow">06 / Leadership</span><h2>Organizational Experience</h2><div class="grid"><article class="card"><span class="meta">POLIBATAM ENGLISH CLUB</span><h3>Vice Chairman</h3><p>Organizational leadership, coordination and program support.</p></article><article class="card"><span class="meta">POLIBATAM ENGLISH CLUB</span><h3>Great Advisory Council Member</h3><p>Advisory and organizational planning activities.</p></article><article class="card"><span class="meta">EVENT ORGANIZATION</span><h3>Committee &amp; Event Coordination</h3><p>Head of Committee for industrial visits to NOV Provab and McDermott; coordinator for PEC Eduplay and Big Deliberation / Big Delegation.</p></article></div></div></section>
+<!-- ORGANIZATIONAL EXPERIENCE -->
+
+<section id="organizations">
+  <div class="wrap">
+
+    <span class="eyebrow">06 / LEADERSHIP</span>
+    <h2>Organizational Experience</h2>
+
+    <div class="grid">
+
+      <article class="card">
+        <span class="meta">POLIBATAM ENGLISH CLUB</span>
+        <h3>Vice Chairman</h3>
+        <p>Organizational leadership, coordination and program support.</p>
+
+        <button class="organization-detail-btn"
+                type="button"
+                data-organization="vice">
+          View Organization Details ↗
+        </button>
+      </article>
+
+      <article class="card">
+        <span class="meta">POLIBATAM ENGLISH CLUB</span>
+        <h3>Great Advisory Council Member</h3>
+        <p>Advisory and organizational planning activities.</p>
+
+        <button class="organization-detail-btn"
+                type="button"
+                data-organization="advisory">
+          View Organization Details ↗
+        </button>
+      </article>
+
+      <article class="card">
+        <span class="meta">EVENT ORGANIZATION</span>
+        <h3>Committee &amp; Event Coordination</h3>
+        <p>
+          Head of Committee for industrial visits to NOV Provab
+          and McDermott; coordinator for PEC Eduplay and
+          Big Deliberation / Big Delegation.
+        </p>
+
+        <button class="organization-detail-btn"
+                type="button"
+                data-organization="events">
+          View Organization Details ↗
+        </button>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ORGANIZATION POPUP -->
+
+<dialog id="organizationDialog"
+        class="organization-dialog"
+        aria-labelledby="organizationDialogTitle">
+
+  <button type="button"
+          class="organization-close"
+          id="closeOrganizationDialog"
+          aria-label="Close organization details">
+    ✕
+  </button>
+
+  <span class="eyebrow">ORGANIZATIONAL EXPERIENCE</span>
+
+  <h2 id="organizationDialogTitle"></h2>
+  <p id="organizationDialogRole" class="organization-role"></p>
+
+  <div id="organizationOverview">
+    <h3>Overview</h3>
+    <p id="organizationDialogDescription"></p>
+  </div>
+
+  <div id="organizationActivitySection" hidden>
+    <h3>Activities &amp; Committees</h3>
+    <div id="organizationActivityList"></div>
+  </div>
+
+  <div id="organizationCertificateSection" hidden>
+
+    <button type="button"
+            id="organizationBackButton"
+            class="organization-back"
+            hidden>
+      ← Back to Activities
+    </button>
+
+    <h3 id="organizationCertificateHeading">
+      Certificate
+    </h3>
+
+    <div class="organization-certificate-container">
+
+      <img id="organizationCertificateImage"
+           alt="Organization certificate"
+           loading="eager"
+           hidden>
+
+      <p id="organizationCertificateUnavailable" hidden>
+        Certificate not available yet.
+      </p>
+
+    </div>
+
+    <a id="organizationCertificateLink"
+       class="organization-view-btn"
+       target="_blank"
+       rel="noopener noreferrer"
+       hidden>
+      View Full Certificate ↗
+    </a>
+
+  </div>
+
+</dialog>
 <section id="achievements"><div class="wrap"><span class="eyebrow">07 / Recognition</span><h2>Achievements</h2><div class="grid"><article class="card"><span class="meta">INTERNSHIP RECOGNITION</span><h3>Logistics Recognition</h3><p>Recognition associated with contributions to continuous improvement and logistics-related activities during internship.</p></article><article class="card"><span class="meta">SAFETY</span><h3>Safety Recognition</h3><p>Safety-related recognition received during internship.</p></article></div><p class="note">Exact award titles and dates should be checked against the original certificates or recognition records before publication.</p></div></section>
 <section id="skills"><div class="wrap"><span class="eyebrow">08 / Expertise</span><h2>Technical Skills &amp; Tools</h2><div class="skills"><span class="skill">Autodesk Inventor</span><span class="skill">AutoCAD</span><span class="skill">3D Modeling</span><span class="skill">Engineering Drawing</span><span class="skill">3D Printing</span><span class="skill">OrcaSlicer</span><span class="skill">Welding &amp; Fabrication</span><span class="skill">WPS / PQR / ITP</span><span class="skill">Radiographic Testing</span><span class="skill">Dimensional Inspection</span><span class="skill">Microsoft Power Apps</span><span class="skill">SharePoint</span><span class="skill">Microsoft Excel</span><span class="skill">Continuous Improvement</span><span class="skill">Project Coordination</span></div></div></section>
 <section id="contact" class="contact"><div class="wrap"><span class="eyebrow">09 / Contact</span><h2>Let's Connect.</h2><p class="lead muted">Interested in manufacturing, welding, engineering design or continuous improvement? Connect with me on LinkedIn.</p><div class="actions" style="justify-content:center"><a class="button primary" href="https://www.linkedin.com/in/najibalwanzaky/" target="_blank" rel="noopener noreferrer">View LinkedIn Profile ↗</a></div></div></section></main>
@@ -2039,6 +2340,346 @@ experienceDialog.addEventListener(
     if (event.target === experienceDialog) {
       experienceDialog.close();
     }
+  }
+);
+/* =========================================
+   ORGANIZATIONAL EXPERIENCE DATA
+========================================= */
+
+const organizationData = {
+
+  vice: {
+    title: "Vice Chairman",
+    role: "Polibatam English Club",
+
+    description:
+      "Served as Vice Chairman of Polibatam English Club, supporting organizational leadership, coordination, program planning, and club activities.",
+
+    image: "organizations/vice-chairman.jpg"
+  },
+
+  advisory: {
+    title: "Great Advisory Council Member",
+    role: "Polibatam English Club",
+
+    description:
+      "Contributed to organizational advisory activities, planning discussions, and the continuity of club programs.",
+
+    image: "organizations/advisory-council.jpg"
+  },
+
+  events: {
+    title: "Committee & Event Coordination",
+    role: "Event Organization",
+
+    description:
+      "Participated in organizing academic, educational, and industrial activities through leadership, coordination, and committee responsibilities.",
+
+    activities: [
+
+      {
+        title: "Industrial Visit NOV Provab",
+        role: "Head of Committee",
+        period: "January 2026",
+        description:
+          "Led organizational and administrative coordination for an industrial visit covering welding, fabrication, HSE, NDT, and inspection.",
+        image: "organizations/industrial-visit-nov.jpg"
+      },
+
+      {
+        title: "Industrial Visit McDermott",
+        role: "Head of Committee",
+        period: "December 2025",
+        description:
+          "Coordinated the industrial visit and participated in sessions covering welding, non-destructive testing, and quality control.",
+        image: "organizations/industrial-visit-mcdermott.jpg"
+      },
+
+      {
+        title: "PEC Eduplay 2023",
+        role: "Event Division Coordinator",
+        period: "November 2023",
+        description:
+          "Coordinated educational activities designed to introduce English learning through interactive and playful activities.",
+        image: "organizations/pec-eduplay-2023.jpg"
+      },
+
+      {
+        title: "Big Deliberation & Big Delegation",
+        role: "Event Division Coordinator",
+        period: "January 2024",
+        description:
+          "Coordinated event activities related to organizational deliberation and leadership transition.",
+        image: "organizations/big-deliberation.jpg"
+      },
+
+      {
+        title: "Polibatam Annual Conference",
+        role: "Committee Member",
+        period: "October 2024",
+        description:
+          "Supported organizational and operational activities during an academic conference.",
+        image: "organizations/polibatam-annual-conference.jpg"
+      }
+
+    ]
+  }
+
+};
+
+
+/* =========================================
+   ORGANIZATION POPUP FUNCTIONALITY
+========================================= */
+
+const organizationDialog =
+  document.getElementById("organizationDialog");
+
+const organizationTitle =
+  document.getElementById("organizationDialogTitle");
+
+const organizationRole =
+  document.getElementById("organizationDialogRole");
+
+const organizationDescription =
+  document.getElementById("organizationDialogDescription");
+
+const organizationOverview =
+  document.getElementById("organizationOverview");
+
+const organizationActivitySection =
+  document.getElementById("organizationActivitySection");
+
+const organizationActivityList =
+  document.getElementById("organizationActivityList");
+
+const organizationCertificateSection =
+  document.getElementById("organizationCertificateSection");
+
+const organizationCertificateHeading =
+  document.getElementById("organizationCertificateHeading");
+
+const organizationCertificateImage =
+  document.getElementById("organizationCertificateImage");
+
+const organizationCertificateUnavailable =
+  document.getElementById("organizationCertificateUnavailable");
+
+const organizationCertificateLink =
+  document.getElementById("organizationCertificateLink");
+
+const organizationBackButton =
+  document.getElementById("organizationBackButton");
+
+let activeOrganization = null;
+
+
+/* CERTIFICATE LOADER */
+
+function loadOrganizationCertificate(imagePath, title) {
+
+  organizationCertificateImage.onload = null;
+  organizationCertificateImage.onerror = null;
+
+  organizationCertificateImage.hidden = true;
+  organizationCertificateImage.removeAttribute("src");
+
+  organizationCertificateUnavailable.hidden = true;
+  organizationCertificateLink.hidden = true;
+  organizationCertificateLink.removeAttribute("href");
+
+  organizationCertificateImage.alt =
+    title + " certificate";
+
+  if (!imagePath) {
+    organizationCertificateUnavailable.hidden = false;
+    return;
+  }
+
+  organizationCertificateImage.onload = function() {
+
+    organizationCertificateImage.hidden = false;
+    organizationCertificateUnavailable.hidden = true;
+
+    organizationCertificateLink.href = imagePath;
+    organizationCertificateLink.hidden = false;
+
+  };
+
+  organizationCertificateImage.onerror = function() {
+
+    organizationCertificateImage.hidden = true;
+    organizationCertificateUnavailable.hidden = false;
+    organizationCertificateLink.hidden = true;
+
+  };
+
+  organizationCertificateImage.src = imagePath;
+}
+
+
+/* OPEN MAIN ORGANIZATION */
+
+document.querySelectorAll(
+  ".organization-detail-btn"
+).forEach(function(button) {
+
+  button.addEventListener("click", function() {
+
+    const id = button.dataset.organization;
+    const data = organizationData[id];
+
+    if (!data) return;
+
+    activeOrganization = id;
+
+    organizationTitle.textContent = data.title;
+    organizationRole.textContent = data.role;
+    organizationDescription.textContent = data.description;
+
+    organizationOverview.hidden = false;
+    organizationActivitySection.hidden = true;
+    organizationCertificateSection.hidden = true;
+    organizationBackButton.hidden = true;
+
+    organizationActivityList.replaceChildren();
+
+    if (data.activities) {
+
+      organizationActivitySection.hidden = false;
+
+      data.activities.forEach(function(activity, index) {
+
+        const activityButton =
+          document.createElement("button");
+
+        activityButton.type = "button";
+        activityButton.className = "organization-activity";
+
+        const activityTitle =
+          document.createElement("strong");
+
+        activityTitle.textContent = activity.title;
+
+        const activityRole =
+          document.createElement("span");
+
+        activityRole.textContent =
+          activity.role + " | " + activity.period;
+
+        activityButton.appendChild(activityTitle);
+        activityButton.appendChild(activityRole);
+
+        activityButton.addEventListener(
+          "click",
+          function() {
+            openOrganizationActivity(index);
+          }
+        );
+
+        organizationActivityList.appendChild(
+          activityButton
+        );
+
+      });
+
+    } else {
+
+      organizationCertificateSection.hidden = false;
+
+      organizationCertificateHeading.textContent =
+        "Certificate of Appreciation";
+
+      loadOrganizationCertificate(
+        data.image,
+        data.title
+      );
+
+    }
+
+    organizationDialog.showModal();
+
+  });
+
+});
+
+
+/* OPEN INDIVIDUAL ACTIVITY */
+
+function openOrganizationActivity(index) {
+
+  const data = organizationData[activeOrganization];
+  if (!data || !data.activities) return;
+
+  const activity = data.activities[index];
+  if (!activity) return;
+
+  organizationTitle.textContent = activity.title;
+
+  organizationRole.textContent =
+    activity.role + " | " + activity.period;
+
+  organizationDescription.textContent =
+    activity.description;
+
+  organizationOverview.hidden = false;
+  organizationActivitySection.hidden = true;
+
+  organizationCertificateSection.hidden = false;
+  organizationBackButton.hidden = false;
+
+  organizationCertificateHeading.textContent =
+    "Activity Certificate";
+
+  loadOrganizationCertificate(
+    activity.image,
+    activity.title
+  );
+
+}
+
+
+/* BACK TO ACTIVITIES */
+
+organizationBackButton.addEventListener(
+  "click",
+  function() {
+
+    const data = organizationData[activeOrganization];
+
+    if (!data) return;
+
+    organizationTitle.textContent = data.title;
+    organizationRole.textContent = data.role;
+    organizationDescription.textContent = data.description;
+
+    organizationOverview.hidden = false;
+    organizationActivitySection.hidden = false;
+    organizationCertificateSection.hidden = true;
+    organizationBackButton.hidden = true;
+
+  }
+);
+
+
+/* CLOSE POPUP */
+
+document.getElementById(
+  "closeOrganizationDialog"
+).addEventListener("click", function() {
+
+  organizationDialog.close();
+
+});
+
+organizationDialog.addEventListener(
+  "click",
+  function(event) {
+
+    if (event.target === organizationDialog) {
+      organizationDialog.close();
+    }
+
   }
 );
 </script><script src="particle-background.js" defer></script></body></html>
