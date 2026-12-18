@@ -1244,7 +1244,7 @@ footer {
     <img
       id="certificateDialogImage"
       alt="Certificate preview"
-      loading="lazy"
+      loading="eager"
     >
 
     <p
@@ -1473,40 +1473,56 @@ certifications.forEach(function(name, index) {
     });
 
     // CERTIFICATE IMAGE PREVIEW
+// CERTIFICATE IMAGE PREVIEW - FIXED
 
 certificateImage.onload = null;
 certificateImage.onerror = null;
 
-certificateImage.hidden = true;
+// Reset previous certificate
 certificateImage.removeAttribute("src");
 
 certificateImageUnavailable.hidden = true;
-
 certificateFullImage.hidden = true;
 certificateFullImage.removeAttribute("href");
 
+// Set certificate name
 certificateImage.alt = name + " certificate";
 
 if (data.image) {
 
+  // IMPORTANT: Make image visible before loading
+  certificateImage.hidden = false;
+
   certificateImage.onload = function() {
-    certificateImage.hidden = false;
+
     certificateImageUnavailable.hidden = true;
 
     certificateFullImage.href = data.image;
     certificateFullImage.hidden = false;
+
   };
 
   certificateImage.onerror = function() {
+
     certificateImage.hidden = true;
     certificateImageUnavailable.hidden = false;
     certificateFullImage.hidden = true;
+
+    console.error(
+      "Certificate image failed to load:",
+      data.image
+    );
+
   };
 
+  // Start loading certificate image
   certificateImage.src = data.image;
 
 } else {
+
+  certificateImage.hidden = true;
   certificateImageUnavailable.hidden = false;
+
 }
     certificateDialog.showModal();
 
