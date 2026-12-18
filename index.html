@@ -1095,6 +1095,147 @@ footer {
     transition: none;
   }
 }
+/* =========================================
+   ACHIEVEMENT CARDS
+========================================= */
+
+.achievement-detail-btn {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 10px 0;
+  background: transparent;
+  border: none;
+  color: #FFCD11;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.achievement-detail-btn:hover {
+  color: #FFE066;
+  text-decoration: underline;
+}
+
+/* =========================================
+   ACHIEVEMENT POPUP
+========================================= */
+
+.achievement-dialog {
+  width: min(780px, 92vw);
+  max-height: 85vh;
+  padding: 35px;
+  background: #202020;
+  color: #FFFFFF;
+  border: 1px solid #FFCD11;
+  border-radius: 16px;
+  overflow-y: auto;
+  box-shadow: 0 25px 80px rgba(0,0,0,0.65);
+}
+
+.achievement-dialog[open] {
+  animation: educationPopup 0.35s ease;
+}
+
+.achievement-dialog::backdrop {
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(6px);
+}
+
+.achievement-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 6px 12px;
+  background: #303030;
+  color: #FFFFFF;
+  border: 1px solid #555555;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.achievement-close:hover {
+  background: #FFCD11;
+  color: #111111;
+}
+
+.achievement-dialog h2 {
+  margin-top: 20px;
+  color: #FFFFFF;
+}
+
+.achievement-dialog h3 {
+  margin-top: 28px;
+  margin-bottom: 12px;
+  color: #FFCD11;
+}
+
+.achievement-dialog p {
+  color: #C4C4C4;
+  line-height: 1.8;
+}
+
+.achievement-category {
+  color: #FFCD11 !important;
+  font-weight: 600;
+}
+
+/* =========================================
+   ACHIEVEMENT IMAGE PREVIEW
+========================================= */
+
+.achievement-image-container {
+  margin-top: 15px;
+  padding: 15px;
+  background: #282828;
+  border: 1px solid #444444;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.achievement-image-container img {
+  display: block;
+  max-width: 100%;
+  max-height: 450px;
+  width: auto;
+  height: auto;
+  margin: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.achievement-image-container img[hidden] {
+  display: none !important;
+}
+
+.achievement-image-container p[hidden] {
+  display: none !important;
+}
+
+.achievement-view-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 20px;
+  background: #FFCD11;
+  color: #111111;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.achievement-view-btn[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .achievement-dialog {
+    padding: 25px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .achievement-dialog[open] {
+    animation: none;
+  }
+}
 </style></head><body>
 <div class="interactive-background" aria-hidden="true">
   <div class="particle-grid"></div>
@@ -1495,7 +1636,84 @@ footer {
   </div>
 
 </dialog>
-<section id="achievements"><div class="wrap"><span class="eyebrow">07 / Recognition</span><h2>Achievements</h2><div class="grid"><article class="card"><span class="meta">INTERNSHIP RECOGNITION</span><h3>Logistics Recognition</h3><p>Recognition associated with contributions to continuous improvement and logistics-related activities during internship.</p></article><article class="card"><span class="meta">SAFETY</span><h3>Safety Recognition</h3><p>Safety-related recognition received during internship.</p></article></div><p class="note">Exact award titles and dates should be checked against the original certificates or recognition records before publication.</p></div></section>
+<!-- ACHIEVEMENTS SECTION -->
+
+<section id="achievements">
+  <div class="wrap">
+
+    <span class="eyebrow">07 / RECOGNITION</span>
+
+    <h2>Achievements</h2>
+
+    <p class="muted">
+      Recognition and competitive achievements reflecting
+      contributions to manufacturing, workplace safety,
+      and extracurricular development.
+    </p>
+
+    <div class="grid" id="achievementGrid"></div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENT DETAILS POPUP -->
+
+<dialog
+  id="achievementDialog"
+  class="achievement-dialog"
+  aria-labelledby="achievementDialogTitle"
+>
+
+  <button
+    type="button"
+    id="closeAchievementDialog"
+    class="achievement-close"
+    aria-label="Close achievement details"
+  >
+    ✕
+  </button>
+
+  <span class="eyebrow">ACHIEVEMENT DETAILS</span>
+
+  <h2 id="achievementDialogTitle"></h2>
+
+  <p
+    id="achievementDialogCategory"
+    class="achievement-category"
+  ></p>
+
+  <h3>Achievement Overview</h3>
+
+  <p id="achievementDialogDescription"></p>
+
+  <h3>Recognition Evidence</h3>
+
+  <div class="achievement-image-container">
+
+    <img
+      id="achievementDialogImage"
+      alt="Achievement evidence"
+      loading="eager"
+      hidden
+    >
+
+    <p id="achievementImageUnavailable" hidden>
+      Achievement image has not been uploaded yet.
+    </p>
+
+  </div>
+
+  <a
+    id="achievementFullImage"
+    class="achievement-view-btn"
+    target="_blank"
+    rel="noopener noreferrer"
+    hidden
+  >
+    View Full Image ↗
+  </a>
+
+</dialog>
 <section id="skills"><div class="wrap"><span class="eyebrow">08 / Expertise</span><h2>Technical Skills &amp; Tools</h2><div class="skills"><span class="skill">Autodesk Inventor</span><span class="skill">AutoCAD</span><span class="skill">3D Modeling</span><span class="skill">Engineering Drawing</span><span class="skill">3D Printing</span><span class="skill">OrcaSlicer</span><span class="skill">Welding &amp; Fabrication</span><span class="skill">WPS / PQR / ITP</span><span class="skill">Radiographic Testing</span><span class="skill">Dimensional Inspection</span><span class="skill">Microsoft Power Apps</span><span class="skill">SharePoint</span><span class="skill">Microsoft Excel</span><span class="skill">Continuous Improvement</span><span class="skill">Project Coordination</span></div></div></section>
 <section id="contact" class="contact"><div class="wrap"><span class="eyebrow">09 / Contact</span><h2>Let's Connect.</h2><p class="lead muted">Interested in manufacturing, welding, engineering design or continuous improvement? Connect with me on LinkedIn.</p><div class="actions" style="justify-content:center"><a class="button primary" href="https://www.linkedin.com/in/najibalwanzaky/" target="_blank" rel="noopener noreferrer">View LinkedIn Profile ↗</a></div></div></section></main>
 <footer>© <span id="year">2026</span> Najib Alwan Zaky · Engineering Portfolio</footer>
@@ -2430,7 +2648,6 @@ const organizationData = {
           "Served as a committee member for Student Immersion 2024, supporting the organization and management of international and cross-institutional student activities.",
         image: "organizations/student-immersion-2024.jpg"
       },
-
       {
         title: "Polibatam What's On Earth",
         role: "United Nations Delegate",
@@ -2446,6 +2663,16 @@ const organizationData = {
         description:
           "Contributed as a committee member to the organization of E-Sanctuary National Debate 2024, a national debate competition organized by Polibatam English Club.",
         image: "organizations/e-sanctuary-debate-2024.jpg"
+      },
+      {
+  title: "Mechanical Engineering Student Cadre Training 2023",
+  role: "Training Participant",
+  period: "September 23–24, 2023",
+
+  description:
+    "Completed the Mechanical Engineering Student Cadre Training Program organized by the Mechanical Engineering Student Association (HMM) at Politeknik Negeri Batam. The program focused on leadership development, teamwork, organizational discipline, communication, and responsibility.",
+
+  image: "organizations/mechanical-cadre-training-2023.jpg"
       }
     ]
   }
@@ -2703,6 +2930,187 @@ organizationDialog.addEventListener(
 
     if (event.target === organizationDialog) {
       organizationDialog.close();
+    }
+
+  }
+);
+/* =========================================
+   ACHIEVEMENT DATA
+========================================= */
+
+const achievementData = [
+
+  {
+    title: "Logistics Recognition",
+    category: "INTERNSHIP RECOGNITION",
+    organization: "Caterpillar Inc.",
+
+    description:
+      "Received recognition during my internship at Caterpillar for contributions to logistics-related activities and continuous improvement initiatives supporting manufacturing operations.",
+
+    image: "achievements/logistics-recognition.jpg"
+  },
+
+  {
+    title: "Safety Recognition",
+    category: "WORKPLACE SAFETY",
+    organization: "Caterpillar Inc.",
+
+    description:
+      "Received safety-related recognition during my internship at Caterpillar, reflecting participation in workplace safety awareness and responsible manufacturing practices.",
+
+    image: "achievements/safety-recognition.jpg"
+  },
+
+  {
+    title: "2nd Runner-Up – Polibatam Debating Competition 2025",
+    category: "COMPETITION AWARD",
+    organization: "Polibatam English Club",
+
+    description:
+      "Achieved 2nd Runner-Up in the Polibatam Debating Competition held on March 15, 2025. This achievement reflects competitive debating experience, critical thinking, persuasive argumentation, and public speaking.",
+
+    image: "achievements/pdc-2025-runner-up.jpg"
+  }
+
+];
+
+
+/* =========================================
+   ACHIEVEMENT CARD GENERATION
+========================================= */
+
+const achievementGrid =
+  document.getElementById("achievementGrid");
+
+const achievementDialog =
+  document.getElementById("achievementDialog");
+
+const achievementImage =
+  document.getElementById("achievementDialogImage");
+
+const achievementImageUnavailable =
+  document.getElementById("achievementImageUnavailable");
+
+const achievementFullImage =
+  document.getElementById("achievementFullImage");
+
+
+achievementData.forEach(function(data) {
+
+  const card = document.createElement("article");
+  card.className = "card";
+
+  const category = document.createElement("span");
+  category.className = "meta";
+  category.textContent = data.category;
+
+  const title = document.createElement("h3");
+  title.textContent = data.title;
+
+  const description = document.createElement("p");
+  description.textContent = data.organization;
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "achievement-detail-btn";
+  button.textContent = "View Achievement Details ↗";
+
+  button.addEventListener("click", function() {
+
+    document.getElementById(
+      "achievementDialogTitle"
+    ).textContent = data.title;
+
+    document.getElementById(
+      "achievementDialogCategory"
+    ).textContent =
+      data.category + " | " + data.organization;
+
+    document.getElementById(
+      "achievementDialogDescription"
+    ).textContent = data.description;
+
+    // Reset image state
+
+    achievementImage.onload = null;
+    achievementImage.onerror = null;
+
+    achievementImage.hidden = true;
+    achievementImage.removeAttribute("src");
+
+    achievementImageUnavailable.hidden = true;
+    achievementFullImage.hidden = true;
+    achievementFullImage.removeAttribute("href");
+
+    achievementImage.alt = data.title + " evidence";
+
+    if (data.image) {
+
+      achievementImage.hidden = false;
+
+      achievementImage.onload = function() {
+
+        achievementImageUnavailable.hidden = true;
+
+        achievementFullImage.href = data.image;
+        achievementFullImage.hidden = false;
+
+      };
+
+      achievementImage.onerror = function() {
+
+        achievementImage.hidden = true;
+        achievementImageUnavailable.hidden = false;
+        achievementFullImage.hidden = true;
+
+        console.error(
+          "Achievement image failed to load:",
+          data.image
+        );
+
+      };
+
+      achievementImage.src = data.image;
+
+    } else {
+
+      achievementImageUnavailable.hidden = false;
+
+    }
+
+    achievementDialog.showModal();
+
+  });
+
+  card.appendChild(category);
+  card.appendChild(title);
+  card.appendChild(description);
+  card.appendChild(button);
+
+  achievementGrid.appendChild(card);
+
+});
+
+
+/* =========================================
+   CLOSE ACHIEVEMENT POPUP
+========================================= */
+
+document.getElementById(
+  "closeAchievementDialog"
+).addEventListener("click", function() {
+
+  achievementDialog.close();
+
+});
+
+achievementDialog.addEventListener(
+  "click",
+  function(event) {
+
+    if (event.target === achievementDialog) {
+      achievementDialog.close();
     }
 
   }
