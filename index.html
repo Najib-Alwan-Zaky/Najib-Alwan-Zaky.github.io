@@ -2123,7 +2123,26 @@ certifications.forEach(function(name, index) {
     card
   );
 
-  // CERTIFICATION LOGO AND TITLE  const certificationHeading = document.createElement("div"); certificationHeading.className = "certification-heading";  const certificationLogo = document.createElement("img");  certificationLogo.src = certificationLogos[index]; certificationLogo.alt = name + " logo"; certificationLogo.className = "certification-logo"; certificationLogo.width = 55; certificationLogo.height = 55;  const certificationTitle = document.createElement("h3"); certificationTitle.textContent = name;  certificationHeading.appendChild(certificationLogo); certificationHeading.appendChild(certificationTitle);  card.appendChild(certificationHeading);
+ /* CERTIFICATION LOGO AND TITLE */
+
+const certificationHeading = do*ument.createElement("div");
+certif*cationHeading.className = "certifi*ation-heading";
+
+const certificati*nLogo = document.createElement("im*");
+certificationLogo.src = certif*cationLogos[index];
+certificationL*go.alt = name + " logo";
+certifica*ionLogo.className = "certification*logo";
+certificationLogo.width = 5*;
+certificationLogo.height = 55;
+
+*onst certificationTitle = document*createElement("h3");
+certification*itle.textContent = name;
+
+certific*tionHeading.appendChild(certificat*onLogo);
+certificationHeading.appe*dChild(certificationTitle);
+
+card.*ppendChild(certificationHeading);
+*
 
   const button = addText(
     "button",
