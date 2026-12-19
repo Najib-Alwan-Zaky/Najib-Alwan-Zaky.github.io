@@ -658,7 +658,33 @@ footer {
   }
 }
 /* PROFESSIONAL EXPERIENCE CARDS */
+/* PROFESSIONAL EXPERIENCE COMPANY LOGOS */
 
+.experience-company {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 12px 0;
+}
+
+.experience-logo {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+
+.experience-company h3 {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .experience-logo {
+    width: 45px;
+    height: 45px;
+  }
+}
 .experience-card {
   position: relative;
   transition:
@@ -1504,7 +1530,7 @@ footer {
           LOGISTICS & MANUFACTURING
         </span>
 
-        <h3>Caterpillar Inc.</h3>
+        <div class="experience-company">   <img     src="experience/caterpillar-logo.png"     alt="Caterpillar Logo"     class="experience-logo"     width="55"     height="55"   >    <h3>Caterpillar Inc.</h3> </div>
 
         <p>
           <strong>Logistics Planning Intern</strong>
@@ -1530,7 +1556,7 @@ footer {
           CNC MACHINING & FABRICATION
         </span>
 
-        <h3>NOV Provab</h3>
+        <div class="experience-company">   <img     src="experience/nov-logo.png"     alt="NOV Provab Logo"     class="experience-logo"     width="55"     height="55"   >    <h3>NOV Provab</h3> </div>
 
         <p>
           <strong>
