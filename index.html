@@ -817,7 +817,34 @@ footer {
   }
 }
 /* CERTIFICATION CARDS */
+/* CERTIFICATION CARD LOGOS */
 
+.certification-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 12px 0;
+}
+
+.certification-logo {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+
+.certification-heading h3 {
+  margin: 0;
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .certification-logo {
+    width: 45px;
+    height: 45px;
+  }
+}
 .certificate-detail-btn {
   display: inline-block;
   margin-top: 18px;
@@ -1936,6 +1963,19 @@ projects.push({
   description: "Designed a warehouse safety guide rail using Autodesk Inventor to provide a physical barrier around warehouse storage racks, supporting workplace safety and material handling operations."
 });
 const certifications=["SOLIDWORKS CSWA-Simulation", "Autodesk Certified User: Inventor", "Autodesk Certified User: AutoCAD", "Autodesk Certified User: Revit", "PMI Project Management Ready", "BNSP Mechanical Engineering Competency", "Lean Six Sigma White Belt", "Six Sigma White Belt", "TOEIC Listening and Reading"];
+      /* CERTIFICATION LOGOS */
+
+const certificationLogos = [
+  "certification-logos/solidworks-logo.webp",
+  "certification-logos/autodesk-logo.png",
+  "certification-logos/autodesk-logo.png",
+  "certification-logos/autodesk-logo.png",
+  "certification-logos/pmi-logo.webp",
+  "certification-logos/bnsp-logo.webp",
+  "certification-logos/the-council-for-six-sigma-logo.png",
+  "certification-logos/the-council-for-six-sigma-logo.png",
+  "certification-logos/toeic-logo.webp"
+];
 const grid=document.getElementById('projectGrid');
 const dlg=document.getElementById('projectDialog');
 function addText(tag,cls,text,parent){const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=text;parent.appendChild(el);return el;}
@@ -2083,7 +2123,7 @@ certifications.forEach(function(name, index) {
     card
   );
 
-  addText("h3", "", name, card);
+  // CERTIFICATION LOGO AND TITLE  const certificationHeading = document.createElement("div"); certificationHeading.className = "certification-heading";  const certificationLogo = document.createElement("img");  certificationLogo.src = certificationLogos[index]; certificationLogo.alt = name + " logo"; certificationLogo.className = "certification-logo"; certificationLogo.width = 55; certificationLogo.height = 55;  const certificationTitle = document.createElement("h3"); certificationTitle.textContent = name;  certificationHeading.appendChild(certificationLogo); certificationHeading.appendChild(certificationTitle);  card.appendChild(certificationHeading);
 
   const button = addText(
     "button",
