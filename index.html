@@ -2116,6 +2116,7 @@ certifications.forEach(function(name, index) {
   const card = document.createElement("article");
   card.className = "card";
 
+  // Credential number
   addText(
     "span",
     "meta",
@@ -2123,27 +2124,25 @@ certifications.forEach(function(name, index) {
     card
   );
 
- /* CERTIFICATION LOGO AND TITLE */
+  // Certification logo and title
+  const heading = document.createElement("div");
+  heading.className = "certification-heading";
 
-const certificationHeading = do*ument.createElement("div");
-certif*cationHeading.className = "certifi*ation-heading";
+  const logo = document.createElement("img");
+  logo.src = certificationLogos[index];
+  logo.alt = name + " logo";
+  logo.className = "certification-logo";
+  logo.width = 55;
+  logo.height = 55;
 
-const certificati*nLogo = document.createElement("im*");
-certificationLogo.src = certif*cationLogos[index];
-certificationL*go.alt = name + " logo";
-certifica*ionLogo.className = "certification*logo";
-certificationLogo.width = 5*;
-certificationLogo.height = 55;
+  const title = document.createElement("h3");
+  title.textContent = name;
 
-*onst certificationTitle = document*createElement("h3");
-certification*itle.textContent = name;
+  heading.appendChild(logo);
+  heading.appendChild(title);
+  card.appendChild(heading);
 
-certific*tionHeading.appendChild(certificat*onLogo);
-certificationHeading.appe*dChild(certificationTitle);
-
-card.*ppendChild(certificationHeading);
-*
-
+  // Certificate details button
   const button = addText(
     "button",
     "certificate-detail-btn",
@@ -2151,7 +2150,7 @@ card.*ppendChild(certificationHeading);
     card
   );
 
-  button.type = "button";
+   button.type = "button";
 
   button.addEventListener("click", function() {
 
