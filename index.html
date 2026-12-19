@@ -482,7 +482,33 @@ footer {
   border-color: rgba(255, 205, 17, 0.45) !important;
 }
 /* EDUCATION INTERACTIVE CARDS */
+/* EDUCATION INSTITUTION LOGOS */
 
+.education-institution {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 12px 0;
+}
+
+.education-logo {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+
+.education-institution h3 {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .education-logo {
+    width: 45px;
+    height: 45px;
+  }
+}
 .education-card {
   position: relative;
   transition: transform 0.3s ease, border-color 0.3s ease;
@@ -1369,7 +1395,7 @@ footer {
 
         <span class="meta">2023 – Present</span>
 
-        <h3>Politeknik Negeri Batam</h3>
+        <div class="education-institution">   <img     src="education/polibatam-logo.png"     alt="Politeknik Negeri Batam Logo"     class="education-logo"     width="55"     height="55"   >    <h3>Politeknik Negeri Batam</h3> </div>
 
         <p>
           D4 · Welding and Fabrication
@@ -1392,7 +1418,7 @@ footer {
 
         <span class="meta">Graduated 2023</span>
 
-        <h3>SMK Negeri 5 Batam</h3>
+        <div class="education-institution">   <img     src="education/smkn5-logo.png"     alt="SMK Negeri 5 Batam Logo"     class="education-logo"     width="55"     height="55"   >    <h3>SMK Negeri 5 Batam</h3> </div>
 
         <p>Machining Technology</p>
 
