@@ -1018,7 +1018,32 @@ footer {
   display: none !important;
 }
 /* ORGANIZATIONAL EXPERIENCE */
+.organization-heading {
+ *display: flex;
+  align-items: cent*r;
+  gap: 15px;
+  margin: 12px 0;
+}
 
+.organization-logo {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+
+.organization-heading h3 {
+  margin: 0;
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .organization-logo {
+    width: 45px;
+    height: 45px;
+  }
+}
 .organization-detail-btn {
   display: inline-block;
   margin-top: 20px;
@@ -1675,7 +1700,7 @@ footer {
 
       <article class="card">
         <span class="meta">POLIBATAM ENGLISH CLUB</span>
-        <h3>Vice Chairman</h3>
+        <div class="organization-heading">   <img     src="organizations/pec-logo.webp"     alt="Polibatam English Club Logo"     class="organization-logo"     width="55"     height="55"   >    <h3>Vice Chairman</h3> </div>
         <p>Organizational leadership, coordination and program support.</p>
 
         <button class="organization-detail-btn"
@@ -1687,7 +1712,7 @@ footer {
 
       <article class="card">
         <span class="meta">POLIBATAM ENGLISH CLUB</span>
-        <h3>Great Advisory Council Member</h3>
+        <div class="organization-heading">   <img     src="organizations/pec-logo.webp"     alt="Polibatam English Club Logo"     class="organization-logo"     width="55"     height="55"   >    <h3>Great Advisory Council Member</h3> </div>
         <p>Advisory and organizational planning activities.</p>
 
         <button class="organization-detail-btn"
