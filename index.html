@@ -1587,7 +1587,7 @@ footer {
         <p>
           <strong>Logistics Planning Intern</strong>
         </p>
-
+<p class="muted">Feb 2026 – Present</p>
         <p>Batam, Indonesia</p>
 
         <button
@@ -1615,7 +1615,7 @@ footer {
             Assistant CNC Cutting Machine Operator Intern
           </strong>
         </p>
-
+<p class="muted">Aug 2022 – Feb 2023</p>
         <p>Batam, Indonesia</p>
 
         <button
@@ -1684,6 +1684,37 @@ footer {
     id="experienceDialogSkills"
     class="experience-skills"
   ></div>
+<!-- INTERNSHIP CERTIFICATE -->
+
+<div id="internshipCertificateSection" hidden>
+
+  <h3>Internship Certificate</h3>
+
+  <div class="certificate-image-container">
+
+    <img
+      id="internshipCertificateImage"
+      alt="Internship Certificate"
+      hidden
+    >
+
+    <p id="internshipCertificateUnavailable" hidden>
+      Internship certificate is not available.
+    </p>
+
+  </div>
+
+  <a
+    id="internshipCertificateLink"
+    class="certificate-view-btn"
+    target="_blank"
+    rel="noopener noreferrer"
+    hidden
+  >
+    View Full Certificate ↗
+  </a>
+
+</div>
 
 </dialog>
 <section id="projects"><div class="wrap"><span class="eyebrow">04 / Projects &amp; Accomplishments</span><h2>Selected Projects</h2><p class="muted">Academic projects, industrial activities and manufacturing improvement work. Select a category or open a project for more details.</p><div class="filters" id="filters" role="group" aria-label="Filter projects"><button class="filter" type="button" data-filter="All" aria-pressed="true">All</button><button class="filter" type="button" data-filter="Design" aria-pressed="false">Engineering Design</button><button class="filter" type="button" data-filter="Welding" aria-pressed="false">Welding</button><button class="filter" type="button" data-filter="Quality" aria-pressed="false">Quality</button><button class="filter" type="button" data-filter="Digital" aria-pressed="false">Digital</button><button class="filter" type="button" data-filter="Leadership" aria-pressed="false">Leadership</button></div><div class="grid" id="projectGrid"></div><p class="note">Note: Industrial projects are presented at a general level to respect company confidentiality and intellectual property.</p></div></section>
@@ -2597,6 +2628,7 @@ const experienceData = {
 
   nov: {
     company: "NOV Provab",
+certificate: "internship-certificates/nov-internship.jpg",
 
     role: "Assistant CNC Cutting Machine Operator Intern | Batam, Indonesia",
 
@@ -2750,7 +2782,52 @@ experienceButtons.forEach(function(button) {
       skillsContainer.appendChild(span);
 
     });
+// INTERNSHIP CERTIFICATE PREVIEW
 
+const certificateSection =
+  document.getElementById("internshipCertificateSection");
+
+const internshipImage =
+  document.getElementById("internshipCertificateImage");
+
+const internshipLink =
+  document.getElementById("internshipCertificateLink");
+
+const unavailableMessage =
+  document.getElementById("internshipCertificateUnavailable");
+
+// Reset previous certificate
+internshipImage.onload = null;
+internshipImage.onerror = null;
+internshipImage.removeAttribute("src");
+internshipImage.hidden = true;
+
+internshipLink.hidden = true;
+internshipLink.removeAttribute("href");
+
+unavailableMessage.hidden = true;
+
+certificateSection.hidden = !data.certificate;
+
+if (data.certificate) {
+
+  internshipImage.alt = data.company + " Internship Certificate";
+
+  internshipImage.onload = function() {
+    internshipImage.hidden = false;
+    internshipLink.href = data.certificate;
+    internshipLink.hidden = false;
+    unavailableMessage.hidden = true;
+  };
+
+  internshipImage.onerror = function() {
+    internshipImage.hidden = true;
+    internshipLink.hidden = true;
+    unavailableMessage.hidden = false;
+  };
+
+  internshipImage.src = data.certificate;
+}
     // Open popup
 
     experienceDialog.showModal();
